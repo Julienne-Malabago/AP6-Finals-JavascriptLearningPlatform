@@ -1,12 +1,20 @@
-# JavaScript Learning Platform — Original Design + Dashboard
+# JavaScript Learning Platform
 
-## Setup on Windows
-1. Extract this ZIP. Open the project folder in VS Code.
+## Run locally
+
+**Requirements** — Node.js 20 or newer and a PostgreSQL database.
+
+1. Clone the repository and open the project folder.
 2. Run `npm install`.
-3. Copy `.env.example` to `.env` and set `DATABASE_URL` and a random `SESSION_SECRET` (32+ characters). Never commit `.env`.
-4. In pgAdmin, create/select your `AP6_db` database. The server automatically runs `db/schema.sql` at startup; you can also execute it in pgAdmin Query Tool.
-5. Run `npm start`, then open http://localhost:3000.
+3. Create a PostgreSQL database and add a `.env` file in the project root.
 
-Chapter 1 is built from your uploaded `index(1).html` and `script(1).js`, with Higher-Order Function and IIFE removed. Chapter 2 contains 20 factory examples. Accounts and completion are stored in PostgreSQL. Use the dashboard after signing in.
+   ```dotenv
+   DATABASE_URL=postgresql://YOUR_USER:YOUR_PASSWORD@localhost:5432/YOUR_DATABASE
+   SESSION_SECRET=replace-with-a-random-secret-of-at-least-32-characters
+   PORT=3000
+   ```
 
-If `.env` is not read, ensure its filename is exactly `.env`, not `.env.txt`. Never share passwords or session secrets.
+4. Run `npm start`. The app initializes its database tables on startup.
+5. Open [http://localhost:3000](http://localhost:3000) and create an account.
+
+Use `npm run dev` to restart the server automatically when server files change. Keep `.env` out of Git.
