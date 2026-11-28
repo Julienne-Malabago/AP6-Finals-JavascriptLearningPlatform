@@ -1,0 +1,4282 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+
+    <title>JavaScript Learning Platform</title>
+
+    <style>
+        /* ========================================
+           GLOBAL STYLES
+        ======================================== */
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            font-family: Arial, Helvetica, sans-serif;
+            background: #f4f7fb;
+            color: #1e293b;
+            line-height: 1.6;
+        }
+
+        [hidden] {
+            display: none !important;
+        }
+
+        /* ========================================
+           HEADER
+        ======================================== */
+
+        header {
+            background: linear-gradient(135deg, #172554, #2563eb);
+            color: white;
+            padding: 45px 7%;
+        }
+
+        header h1 {
+            font-size: 42px;
+            margin-bottom: 10px;
+        }
+
+        header p {
+            max-width: 850px;
+            font-size: 18px;
+        }
+
+        .badge {
+            display: inline-block;
+            background: #facc15;
+            color: #422006;
+            padding: 6px 14px;
+            border-radius: 20px;
+            font-weight: bold;
+            margin-bottom: 15px;
+        }
+
+        /* ========================================
+           MAIN LAYOUT
+        ======================================== */
+
+        .layout {
+            max-width: 1250px;
+            margin: 30px auto;
+            padding: 0 20px;
+            display: grid;
+            grid-template-columns: 280px minmax(0, 1fr);
+            gap: 25px;
+        }
+
+        .layout main {
+            min-width: 0;
+        }
+
+        /* ========================================
+           SIDEBAR
+        ======================================== */
+
+        aside {
+            background: white;
+            padding: 18px;
+            border-radius: 15px;
+            height: fit-content;
+            position: sticky;
+            top: 20px;
+            box-shadow: 0 5px 20px rgba(0, 0, 0, 0.08);
+        }
+
+        aside h2 {
+            color: #172554;
+            margin-bottom: 15px;
+        }
+
+        .tab-button {
+            width: 100%;
+            border: none;
+            background: transparent;
+            text-align: left;
+            padding: 12px;
+            margin-bottom: 5px;
+            border-radius: 8px;
+            cursor: pointer;
+            font-size: 14px;
+            font-weight: bold;
+            color: #334155;
+            transition: 0.2s;
+        }
+
+        .tab-button:hover:not(:disabled) {
+            background: #dbeafe;
+            color: #2563eb;
+        }
+
+        .tab-button.active {
+            background: #2563eb;
+            color: white;
+        }
+
+        .tab-button:disabled {
+            opacity: 0.5;
+            cursor: not-allowed;
+        }
+
+        /* ========================================
+           LESSON SECTIONS
+        ======================================== */
+
+        .lesson {
+            display: none;
+        }
+
+        .lesson.active {
+            display: block;
+        }
+
+        /* ========================================
+           CARDS
+        ======================================== */
+
+        .card {
+            background: white;
+            padding: 30px;
+            margin-bottom: 20px;
+            border-radius: 15px;
+            box-shadow: 0 5px 20px rgba(0, 0, 0, 0.05);
+        }
+
+        .hero-card {
+            border-left: 6px solid #2563eb;
+            background: #eff6ff;
+        }
+
+        /* ========================================
+           TYPOGRAPHY
+        ======================================== */
+
+        h2 {
+            color: #172554;
+            font-size: 30px;
+            margin-bottom: 15px;
+        }
+
+        h3 {
+            color: #2563eb;
+            margin: 20px 0 10px;
+        }
+
+        p {
+            margin-bottom: 12px;
+        }
+
+        ul {
+            margin: 10px 0 15px 25px;
+        }
+
+        li {
+            margin-bottom: 7px;
+        }
+
+        /* ========================================
+           GRID LAYOUT
+        ======================================== */
+
+        .grid {
+            display: grid;
+            grid-template-columns: repeat(2, minmax(0, 1fr));
+            gap: 18px;
+        }
+
+        .mini-card {
+            background: white;
+            border: 1px solid #e2e8f0;
+            border-radius: 12px;
+            padding: 20px;
+            min-width: 0;
+        }
+
+        .mini-card h3 {
+            margin-top: 0;
+        }
+
+        /* ========================================
+           DEFINITION BOXES
+        ======================================== */
+
+        .definition {
+            background: #f8fafc;
+            border-left: 5px solid #64748b;
+            padding: 13px;
+            border-radius: 6px;
+            margin: 12px 0;
+        }
+
+        /* ========================================
+           ANALOGY BOXES
+        ======================================== */
+
+        .analogy {
+            background: #fefce8;
+            border: 1px solid #fde68a;
+            padding: 14px;
+            border-radius: 8px;
+            margin: 12px 0;
+        }
+
+        .analogy strong {
+            color: #854d0e;
+        }
+
+        /* ========================================
+           NOTICE BOXES
+        ======================================== */
+
+        .notice {
+            background: #eff6ff;
+            border-left: 5px solid #2563eb;
+            padding: 15px;
+            border-radius: 6px;
+            margin: 15px 0;
+        }
+
+        /* ========================================
+           CODE EXAMPLES
+        ======================================== */
+
+        pre {
+            background: #0f172a;
+            color: #e2e8f0;
+            padding: 16px;
+            border-radius: 10px;
+            overflow-x: auto;
+            margin: 12px 0;
+            white-space: pre;
+        }
+
+        code {
+            font-family: "Courier New", monospace;
+        }
+
+        /* ========================================
+           JAVASCRIPT OUTPUT
+        ======================================== */
+
+        .output {
+            background: #f0fdf4;
+            border-left: 5px solid #22c55e;
+            color: #166534;
+            padding: 12px 15px;
+            border-radius: 6px;
+            font-family: "Courier New", monospace;
+            white-space: pre-wrap;
+            min-height: 46px;
+            margin-top: 10px;
+        }
+
+        .section-intro {
+            font-size: 17px;
+            margin-bottom: 20px;
+        }
+
+        /* ========================================
+           LESSON BUTTONS — OUTSIDE CARD
+        ======================================== */
+
+        .lesson-completion-area {
+            display: flex;
+            align-items: center;
+            justify-content: flex-end;
+            flex-wrap: wrap;
+            gap: 12px;
+
+            margin: 0 0 30px;
+            padding: 0;
+
+            border: none;
+            background: transparent;
+            text-align: right;
+        }
+
+        /* ALL LESSON BUTTONS — MATCHING SIZES */
+
+        #completeBasic,
+        #completeFactory,
+        #nextBasic,
+        #nextFactory,
+        #nextChapterBasic,
+        #dashboardBasic,
+        #dashboardFactory {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+
+            padding: 12px 20px;
+            margin: 0;
+            min-height: 48px;
+            width: auto;
+            max-width: 100%;
+
+            font-family: inherit;
+            font-size: 15px;
+            font-weight: 600;
+            line-height: 1.4;
+
+            border: 1px solid #16a34a;
+            border-radius: 10px;
+
+            text-align: center;
+            vertical-align: middle;
+            cursor: pointer;
+
+            transition:
+                background-color 0.25s ease,
+                color 0.25s ease,
+                border-color 0.25s ease;
+        }
+
+        /* GREEN BUTTONS */
+
+        #completeBasic,
+        #completeFactory,
+        #nextBasic,
+        #nextFactory,
+        #nextChapterBasic {
+            background-color: #16a34a;
+            color: white;
+        }
+
+        /* GREEN BUTTON HOVER */
+
+        #completeBasic:not(:disabled):hover,
+        #completeFactory:not(:disabled):hover,
+        #nextBasic:hover,
+        #nextFactory:hover,
+        #nextChapterBasic:hover {
+            background-color: transparent;
+            color: #16a34a;
+            border-color: #16a34a;
+        }
+
+        /* COMPLETED LESSON BUTTON */
+
+        #completeBasic:disabled,
+        #completeFactory:disabled {
+            background-color: #16a34a;
+            color: white;
+            border-color: #16a34a;
+            opacity: 1;
+            cursor: default;
+        }
+
+        /* DASHBOARD BUTTONS */
+
+        #dashboardBasic,
+        #dashboardFactory {
+            background-color: transparent;
+            color: #16a34a;
+        }
+
+        #dashboardBasic:hover,
+        #dashboardFactory:hover {
+            background-color: #16a34a;
+            color: white;
+        }
+
+        /* KEYBOARD FOCUS */
+
+        #completeBasic:focus-visible,
+        #completeFactory:focus-visible,
+        #nextBasic:focus-visible,
+        #nextFactory:focus-visible,
+        #nextChapterBasic:focus-visible,
+        #dashboardBasic:focus-visible,
+        #dashboardFactory:focus-visible {
+            outline: 2px solid #16a34a;
+            outline-offset: 3px;
+        }
+
+        /* HIDDEN BUTTONS */
+
+        .lesson-completion-area button[hidden] {
+            display: none !important;
+        }
+
+        /* ========================================
+           FOOTER
+        ======================================== */
+
+        footer {
+            text-align: center;
+            padding: 35px;
+            color: #64748b;
+        }
+
+        footer a {
+            color: #2563eb;
+            font-weight: bold;
+            text-decoration: none;
+        }
+
+        /* ========================================
+           LOGIN AND DASHBOARD
+        ======================================== */
+
+        .portal {
+            min-height: 100vh;
+            padding: 42px 20px;
+            background: #f4f7fb;
+        }
+
+        .portal-inner {
+            max-width: 1050px;
+            margin: auto;
+        }
+
+        .portal h1 {
+            color: #172554;
+            margin-bottom: 12px;
+        }
+
+        .auth-card {
+            max-width: 450px;
+            margin: 60px auto;
+            background: white;
+            padding: 32px;
+            border-radius: 16px;
+            box-shadow: 0 6px 24px #0001;
+        }
+
+        .auth-card input {
+            display: block;
+            width: 100%;
+            padding: 13px;
+            margin: 12px 0;
+            border: 1px solid #cbd5e1;
+            border-radius: 8px;
+        }
+
+        .primary,
+        .secondary,
+        .complete-btn {
+            padding: 12px 18px;
+            border: 0;
+            border-radius: 9px;
+            cursor: pointer;
+            font-weight: bold;
+        }
+
+        .primary {
+            background: #2563eb;
+            color: white;
+        }
+
+        .secondary {
+            background: #dbeafe;
+            color: #172554;
+        }
+
+        .complete-btn {
+            background: #16a34a;
+            color: white;
+        }
+
+        .chapter-grid {
+            display: grid;
+            grid-template-columns: repeat(2, minmax(0, 1fr));
+            gap: 20px;
+            margin: 25px 0;
+        }
+
+        .chapter-card {
+            background: white;
+            padding: 28px;
+            border-radius: 15px;
+            box-shadow: 0 5px 20px #0001;
+        }
+
+        .chapter-card h2 {
+            font-size: 25px;
+        }
+
+        .progress-track {
+            height: 12px;
+            border-radius: 12px;
+            background: #e2e8f0;
+            overflow: hidden;
+            margin: 12px 0;
+        }
+
+        .progress-fill {
+            height: 100%;
+            background: #2563eb;
+            width: 0;
+        }
+
+        .portal-bar {
+            display: flex;
+            justify-content: space-between;
+            gap: 12px;
+            align-items: center;
+            flex-wrap: wrap;
+        }
+
+        .chapter-toolbar {
+            background: white;
+            padding: 14px 7%;
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            flex-wrap: wrap;
+        }
+
+        /* ========================================
+           FACTORY PATTERNS CHAPTER
+        ======================================== */
+
+        .factory-shell {
+            max-width: 1250px;
+            margin: 30px auto;
+            padding: 0 20px;
+
+            display: grid;
+            grid-template-columns: 280px minmax(0, 1fr);
+            gap: 25px;
+        }
+
+        .factory-nav {
+            background: white;
+            padding: 18px;
+            border-radius: 15px;
+            align-self: start;
+            position: sticky;
+            top: 20px;
+        }
+
+        .factory-nav button {
+            display: block;
+            width: 100%;
+            text-align: left;
+            margin: 5px 0;
+            padding: 11px;
+            border: 0;
+            border-radius: 8px;
+            background: transparent;
+            cursor: pointer;
+        }
+
+        .factory-nav button.active {
+            background: #2563eb;
+            color: white;
+        }
+
+        .factory-nav button:disabled {
+            opacity: 0.5;
+            cursor: not-allowed;
+        }
+
+        .factory-content {
+            min-width: 0;
+        }
+
+        .error {
+            color: #b91c1c;
+            min-height: 1.5em;
+        }
+
+        .muted {
+            color: #64748b;
+        }
+
+        /* ========================================
+           RESPONSIVE DESIGN
+        ======================================== */
+
+        @media (max-width: 850px) {
+            .layout,
+            .factory-shell,
+            .chapter-grid {
+                grid-template-columns: 1fr;
+            }
+
+            aside,
+            .factory-nav {
+                position: static;
+            }
+
+            .grid {
+                grid-template-columns: 1fr;
+            }
+
+            header h1 {
+                font-size: 32px;
+            }
+        }
+
+        @media (max-width: 480px) {
+            header {
+                padding: 30px 6%;
+            }
+
+            header h1 {
+                font-size: 28px;
+            }
+
+            .layout,
+            .factory-shell {
+                padding: 0 12px;
+            }
+
+            .card {
+                padding: 20px;
+            }
+
+            .lesson-completion-area {
+                justify-content: flex-end;
+                gap: 10px;
+            }
+
+            #completeBasic,
+            #completeFactory,
+            #nextBasic,
+            #nextFactory,
+            #nextChapterBasic,
+            #dashboardBasic,
+            #dashboardFactory {
+                padding: 10px 14px;
+                font-size: 14px;
+            }
+        }
+
+/* ===== INTERACTIVE BOOK REDESIGN: original content and IDs preserved ===== */
+:root { --paper:#fffdf6; --cream:#faf2e5; --ink:#4d3927; --brown:#846344; --line:#c9a981; --book-bg:#e9dfcc; }
+body { background:#eee7db; color:var(--ink); }
+#dashboardView { background:radial-gradient(circle at 50% 25%,#f8f2e7,#dfd2bf); }
+#dashboardView .portal-inner { max-width:1180px; }
+.account-actions {display:flex;align-items:center;gap:12px;flex-shrink:0}
+.profile-edit.secondary {background:#fff8ed;color:#6b4e31;border:1px solid #c9a981}
+.password-field {position:relative;display:block}
+.password-field input {width:100%;padding-right:48px!important}
+.password-eye {position:absolute;right:4px;top:50%;transform:translateY(-50%);width:40px;height:36px;display:grid;place-items:center;background:transparent;border:0;border-radius:6px;color:#6b4e31;cursor:pointer}
+.password-eye:focus-visible {outline:2px solid #846344}
+#profileDialog {margin:auto;width:min(460px,calc(100% - 32px));max-height:calc(100dvh - 40px);overflow:auto;padding:28px;border:1px solid #c9a981;border-radius:18px;background:#fffdf6;color:#4d3927;box-shadow:0 20px 60px #49372240}
+#profileDialog::backdrop {background:#30251d80}
+.profile-dialog-header {display:flex;align-items:center;justify-content:space-between;gap:16px}
+#profileDialog h2 {font:700 28px Georgia,serif;color:#4d3927;margin:0}
+#closeProfile {border:0;background:transparent;font-size:28px;color:#6b4e31;cursor:pointer;width:40px;height:40px}
+#profileDialog label {display:block;font-size:14px;font-weight:600;margin-top:12px}
+#profileDialog input {display:block;width:100%;margin:6px 0 12px;padding:11px 12px;border:1px solid #cdb89a;border-radius:8px;background:#fffaf0;font:inherit;color:inherit}
+#profileDialog .primary {background:#846344;margin-top:8px}
+#profileDialog h3 {color:#6b4e31;margin:20px 0 10px}
+#profileDialog form+form {border-top:1px solid #dfcfb8;margin-top:16px}
+#profileDialog [role="status"] {font-size:14px;margin:10px 0 0}
+#profileDialog button:disabled {opacity:.6;cursor:wait}
+@media(max-width:480px){.account-actions{gap:6px}.profile-edit.secondary{padding:10px;font-size:12px}}
+#dashboardView .portal-bar { margin-bottom:22px; }
+#dashboardView .portal-bar h1 { font-family:Georgia,serif; color:var(--ink); }
+#dashboardView {height:100dvh;min-height:0;padding:clamp(16px,3vh,32px) 24px 32px;overflow:hidden}
+#dashboardView .portal-inner {height:100%;display:flex;flex-direction:column;min-height:0}
+#dashboardView .portal-bar {flex-shrink:0;flex-wrap:nowrap;gap:20px;margin-bottom:12px}
+#dashboardView .portal-bar h1 {font-size:clamp(24px,3vw,34px);line-height:1.2;margin-bottom:8px}
+#dashboardView #greeting {margin:0;color:#806a50;font-size:15px;overflow-wrap:anywhere}
+#dashboardView .logout {width:44px;height:44px;flex:0 0 44px;display:grid;place-items:center;padding:10px;background:#fff8ed;border:1px solid #c9a981;border-radius:50%;color:#6b4e31}
+#dashboardView .logout:hover {background:#e9d5b1}
+#dashboardView .logout:focus-visible {outline:2px solid #846344;outline-offset:4px}
+#dashboardView .book-cover {flex:1;min-height:0;max-height:540px;width:min(420px,90%);margin:12px auto 20px;padding:clamp(16px,4vh,40px) 28px;gap:clamp(10px,2.5vh,24px)}
+#dashboardView .cover-title {font-size:clamp(26px,5vh,43px)}
+#dashboardView .cover-ornament {font-size:clamp(24px,5vh,46px)}
+#dashboardView .cover-caption {font-size:clamp(10px,1.8vh,14px)}
+#dashboardView .book-spread {flex:1;min-height:0;width:100%;margin:12px auto 0}
+#dashboardView .book-page {min-height:0;overflow:hidden;padding:clamp(18px,3vh,35px) clamp(18px,3vw,40px)}
+#dashboardView .book-page.right {padding-right:48px}
+.chapter-bookmarks {position:absolute;right:-18px;top:40px;display:flex;flex-direction:column;gap:18px}
+.chapter-bookmark {border:0;border-radius:0 8px 8px 0;background:#a18260;color:#fffdf6;padding:18px 10px;writing-mode:vertical-rl;font-weight:bold;cursor:pointer;box-shadow:3px 5px 8px #0002}
+.chapter-bookmark[aria-selected="true"] {background:#874c49}
+.chapter-bookmark:focus-visible {outline:2px solid #4d3927;outline-offset:4px}
+#dashboardView .book-page .chapter-grid {display:block}
+#dashboardView .profile-avatar {width:clamp(48px,10vh,78px);height:clamp(48px,10vh,78px);margin:16px 0;overflow:hidden}
+.profile-avatar img,#avatarPreview {width:100%;height:100%;object-fit:cover;border-radius:50%}
+#avatarPreview {display:block;width:72px;height:72px;background:#eadbc4;margin:12px 0}
+.avatar-actions {display:flex;align-items:center;gap:12px}
+#dashboardView .profile-line {padding:clamp(6px,1.5vh,12px) 0}
+@media(max-width:760px){#dashboardView .book-spread.is-open{grid-template-columns:minmax(0,.85fr) minmax(0,1.15fr)}#dashboardView .book-page{padding:16px 12px}#dashboardView .book-page.right{padding-right:24px}#dashboardView .book-page h2{font-size:20px}#dashboardView .chapter-card{padding:12px}#dashboardView .chapter-card p{font-size:13px}#dashboardView .profile-line{font-size:12px}.chapter-bookmarks{right:-16px;top:24px}.chapter-bookmark{padding:12px 6px;font-size:11px}}
+.book-cover { margin:35px auto; width:min(420px,95%); min-height:480px; border:0; border-radius:10px 25px 25px 10px; background:linear-gradient(105deg,#493c30 0%,#765c43 9%,#63472f 15%,#765637 100%); color:#fff1d5; box-shadow:10px 14px 0 #c4b499,20px 28px 38px #4c382b50; cursor:pointer; padding:50px 35px; text-align:center; display:flex; flex-direction:column; align-items:center; justify-content:center; gap:24px; transition:transform .4s ease; }
+.book-cover:hover { transform:translateY(-5px) rotate(-1deg); }
+.book-cover .cover-ornament { font-size:46px; }
+.book-cover .cover-title { font:700 clamp(28px,4vw,43px)/1.2 Georgia,serif; }
+.book-cover .cover-caption { font-size:14px; letter-spacing:.13em; text-transform:uppercase; }
+.book-cover .cover-open { border:1px solid #e9c998; padding:12px 22px; border-radius:50px; }
+.book-spread { display:none; position:relative; grid-template-columns:minmax(0,1fr) minmax(0,1fr); max-width:1080px; margin:32px auto; filter:drop-shadow(0 20px 22px #4b382c40); perspective:1400px; }
+.book-spread.is-open { display:grid; animation:bookAppear .55s ease-out both; }
+@keyframes bookAppear { from {opacity:0;transform:scale(.96) rotateY(-8deg)} to {opacity:1;transform:scale(1) rotateY(0)} }
+.book-page { min-width:0; min-height:540px; padding:35px clamp(20px,4vw,48px); background:var(--paper); border:1px solid #e4d7c4; }
+.book-page.left { border-radius:18px 3px 3px 18px; box-shadow:inset -12px 0 18px #6c523015; }
+.book-page.right { border-radius:3px 18px 18px 3px; box-shadow:inset 12px 0 18px #6c523015; }
+.book-page h2 { font:700 29px Georgia,serif; color:var(--ink); }
+.book-page .chapter-grid { display:grid; grid-template-columns:1fr; margin:15px 0; gap:14px; }
+.book-page .chapter-card { padding:20px; border:1px solid #dfcfb8; box-shadow:none; background:#fffcf6; }
+.book-page .chapter-card h2 { font:700 21px Georgia,serif; }
+.book-page .progress-fill { background:var(--brown); }
+.book-page .primary { background:var(--brown); }
+.book-page .primary:hover { background:#65482f; }
+.profile-avatar { width:78px;height:78px;border-radius:50%;background:#eadbc4;display:grid;place-items:center;font-size:38px;margin:22px 0; }
+.profile-line { border-bottom:1px solid #e4d7c4; padding:12px 0; overflow-wrap:anywhere; }
+.profile-label { font-size:12px; text-transform:uppercase; letter-spacing:.09em; color:#947b5d; display:block; }
+.book-ribbon { position:absolute; right:-28px; top:42%; width:42px; height:115px; border:0; background:#874c49; color:white; writing-mode:vertical-rl; transform:rotate(0); border-radius:0 8px 8px 0; cursor:pointer; font-weight:bold; box-shadow:3px 5px 8px #0002; }
+.book-ribbon:after { content:''; position:absolute; bottom:-17px; left:0; border-left:21px solid #874c49; border-right:21px solid #874c49; border-bottom:17px solid transparent; }
+.book-ribbon:hover { background:#6c3735; }
+.book-page-label { font-size:12px; letter-spacing:.14em; color:#9b7c57; text-transform:uppercase; margin-bottom:20px; }
+/* Lesson reader: one focused card at a time */
+#chapterOne header, #chapterTwo header { background:linear-gradient(135deg,#5e4834,#937451); }
+#chapterOne header .badge,#chapterTwo header .badge { background:#e9d5b1; color:#5c4028; }
+#chapterOne .layout, #chapterTwo .factory-shell { max-width:1280px; }
+#chapterOne aside,#chapterTwo .factory-nav { background:#fffaf0; border:1px solid #dfcdb4; }
+#chapterOne aside h2,#chapterTwo .factory-nav h2 { font-family:Georgia,serif; color:var(--ink); }
+#chapterOne .tab-button.active,#chapterTwo .factory-nav button.active { background:var(--brown); }
+#chapterOne .tab-button:hover:not(:disabled),#chapterTwo .factory-nav button:hover:not(:disabled) { background:#efe3d2; color:var(--ink); }
+.book-reader { position:relative; }
+.book-reader .reading-card { background:var(--paper); padding:clamp(22px,4vw,40px); border-radius:18px; border:1px solid #e0d0b8; box-shadow:0 10px 25px #6c53301c; min-height:330px; display:none; }
+.book-reader .reading-card.current { display:block; animation:cardIn .22s ease; }
+@keyframes cardIn { from{opacity:.5;transform:translateX(10px)} to{opacity:1;transform:translateX(0)} }
+.book-reader .reading-card h2 { font:700 clamp(23px,3vw,32px) Georgia,serif; color:var(--ink); }
+.book-reader .reading-card h3 { font:700 23px Georgia,serif; color:var(--ink); }
+.book-reader .reading-card .definition { background:transparent; border:0; padding:0; margin:16px 0; color:#4d3d30; }
+.book-reader .reading-card .analogy { background:#faf2e5; border:1px solid #c9a981; border-radius:12px; padding:16px 18px; margin-top:18px; color:#624c35; }
+.book-reader .reading-card .analogy strong { color:#805c35; }
+.book-reader .reading-card pre { background:#263143; }
+.book-reader .reading-card .output { background:#e6efe3; border-left-color:#8fa987; }
+.reading-eyebrow { display:block; font-size:12px; font-weight:bold; letter-spacing:.12em; text-transform:uppercase; color:#a17d4f; margin-bottom:16px; }
+.reading-controls { display:flex; align-items:center; justify-content:space-between; gap:12px; margin:15px 0; }
+.reading-controls button { background:#846344; color:white; border:1px solid #846344; padding:11px 18px; border-radius:10px; cursor:pointer; font-weight:600; }
+.reading-controls button:disabled { opacity:.4;cursor:default; }
+.reading-controls .previous-card { background:transparent;color:#846344; }
+.reading-track { height:9px; border-radius:30px; background:#dac9af; overflow:hidden; margin-top:20px; }
+.reading-fill { background:#967249; height:100%; width:0; transition:width .25s; }
+.reading-meta { display:flex; justify-content:space-between; font-size:13px; color:#806a50; margin-top:6px; }
+.lesson-completion-area { justify-content:flex-end; }
+#chapterOne .lesson-completion-area button,#chapterTwo .lesson-completion-area button { background:#846344; border-color:#846344; color:white; }
+#chapterOne .lesson-completion-area button:hover:not(:disabled),#chapterTwo .lesson-completion-area button:hover:not(:disabled) { background:#fffaf0; color:#846344; }
+#chapterTwo .factory-content > .card { display:none; } /* original DOM remains for existing scripts */
+#chapterTwo .factory-content .factory-reader .card { display:block; }
+#chapterTwo .factory-reader .reading-card { min-height:330px; }
+#chapterTwo .factory-reader .reading-card[hidden] { display:none!important; }
+@media(max-width:760px){.book-spread.is-open{grid-template-columns:1fr}.book-page.left{border-radius:16px 16px 0 0}.book-page.right{border-radius:0 0 16px 16px}.book-page{min-height:auto}.book-ribbon{right:-8px;top:auto;bottom:22px;height:90px}.book-cover{min-height:400px}.reading-controls button{padding:10px 12px}}
+@media(prefers-reduced-motion:reduce){.book-spread.is-open,.book-reader .reading-card.current{animation:none}.book-cover{transition:none}}
+
+
+/* Login / signup as the first spread of the learning journal.
+   Existing authForm, nameRow, authSubmit, authToggle and authError stay intact. */
+#authView.portal {
+  min-height:100vh;
+  min-height:100dvh;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  padding:24px;
+  background:radial-gradient(ellipse at 25% 20%,#f7efe1 0%,#e9dfcc 58%,#d7c6aa 100%);
+}
+#authView .auth-book-shell {
+  width:min(990px,100%);
+  display:grid;
+  grid-template-columns:minmax(0,1fr) minmax(0,1fr);
+  filter:drop-shadow(0 24px 24px #49372240);
+  perspective:1200px;
+}
+#authView .auth-book-cover {
+  background:linear-gradient(100deg,#4b382b 0%,#705238 8%,#785a3e 100%);
+  border-radius:20px 3px 3px 20px;
+  padding:25px;
+  min-height:min(580px,calc(100dvh - 48px));
+  display:flex;
+  color:#f6e7ca;
+  box-shadow:inset -12px 0 22px #2d1d1740,inset 7px 0 10px #fff2;
+}
+#authView .auth-cover-frame {
+  border:1px solid #c7a574;
+  border-radius:8px;
+  width:100%;
+  padding:30px 18px;
+  display:flex;
+  flex-direction:column;
+  justify-content:center;
+  align-items:center;
+  text-align:center;
+  gap:20px;
+}
+#authView .auth-cover-icon {font-size:38px;color:#e4c898}
+#authView .auth-cover-kicker,#authView .auth-cover-footer {font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:#f1d8b2}
+#authView .auth-cover-frame strong {font:700 clamp(32px,4vw,47px)/1.16 Georgia,serif;letter-spacing:.01em}
+#authView .auth-cover-divider {width:68px;height:1px;background:#d6b783}
+#authView .auth-card {
+  margin:0;
+  max-width:none;
+  min-width:0;
+  border-radius:3px 20px 20px 3px;
+  border:1px solid #dfcfb8;
+  background:linear-gradient(90deg,#f3e7d6 0%,#fffdf7 8%,#fffdf7 100%);
+  box-shadow:inset 10px 0 18px #7e5c2c17;
+  padding:clamp(26px,4vw,48px);
+  display:flex;
+  flex-direction:column;
+  justify-content:center;
+}
+#authView .auth-page-kicker {font-size:11px;letter-spacing:.13em;color:#9b7c57;font-weight:700;margin-bottom:20px}
+#authView .auth-card h1 {font:700 clamp(24px,3vw,34px)/1.2 Georgia,serif;color:#4d3927;margin:0 0 12px}
+#authView .auth-card p {color:#735e48}
+#authView .auth-card label {display:block;color:#5c4833;font-weight:600;font-size:14px}
+#authView .auth-card input {background:#fffaf0;border:1px solid #cdb89a;color:#4d3927;border-radius:9px;padding:13px 14px}
+#authView .auth-card input:focus {outline:2px solid #9c7953;outline-offset:2px;border-color:#846344}
+#authView .auth-card .primary {background:#846344;color:#fffdf7;border-radius:10px;width:100%;margin:14px 0 8px}
+#authView .auth-card .primary:hover {background:#65482f}
+#authView .auth-card .secondary {background:transparent;border:1px solid #c9a981;color:#6b4e31;width:100%;border-radius:10px;line-height:1.4}
+#authView .auth-card .secondary:hover {background:#faf2e5}
+#authView .auth-card .error {color:#a33333}
+@media (max-height:760px) {
+  #authView .auth-card {padding:24px 32px}
+  #authView .auth-page-kicker {margin-bottom:12px}
+  #authView .auth-card input {padding:10px 14px;margin:8px 0}
+  #authView .auth-card .primary {margin:10px 0 8px}
+}
+@media(max-width:700px) {
+  #authView.portal {padding:20px 14px;align-items:flex-start}
+  #authView .auth-book-shell {grid-template-columns:1fr}
+  #authView .auth-book-cover {min-height:175px;border-radius:16px 16px 0 0;padding:13px}
+  #authView .auth-cover-frame {gap:6px;padding:14px}
+  #authView .auth-cover-frame strong {font-size:26px}
+  #authView .auth-cover-frame strong br {display:none}
+  #authView .auth-cover-icon,#authView .auth-cover-footer,#authView .auth-cover-divider {display:none}
+  #authView .auth-card {border-radius:0 0 16px 16px;padding:28px 24px}
+}
+
+
+/* Chapter 2 introduction pages share the existing textbook visual language. */
+#chapterTwo .factory-introductions{max-width:1000px;margin:28px auto;padding:0 20px 30px}
+#chapterTwo .factory-intro-card{background:#fffdf7;border:1px solid #dfcdb4;border-radius:15px;padding:clamp(22px,4vw,40px);min-height:310px;box-shadow:0 12px 24px #6c4e2d15}
+#chapterTwo .factory-intro-card[hidden]{display:none!important}
+#chapterTwo .factory-intro-card h2{font-family:Georgia,serif;color:#4d3927;margin:12px 0 20px}
+#chapterTwo .factory-intro-card .definition{color:#4f4031}
+#chapterTwo .factory-intro-card .analogy{background:#faf2e5;border:1px solid #c9a981;border-radius:12px;padding:16px 18px;margin-top:20px;color:#624c35}
+#chapterTwo .factory-introductions .reading-track{margin-top:20px}
+#chapterTwo .factory-introductions .reading-controls{margin-top:16px}
+#chapterTwo .factory-introductions pre{white-space:pre-wrap}
+
+/* Chapter 1 course introduction now uses the same paged textbook reader as Chapter 2. */
+#chapterOne #home .chapter-intro-reader .reading-card {display:none;background:#fffdf7;}
+#chapterOne #home .chapter-intro-reader .reading-card.current {display:block;}
+#chapterOne #home .chapter-intro-reader .hero-card {min-height:310px;}
+#chapterOne #home .chapter-intro-reader .notice {background:#faf2e5;border:1px solid #c9a981;border-radius:12px;color:#624c35;padding:16px 18px;}
+
+
+/* Full-width Chapter 1 opening: combined three-card course introduction.
+   Keep the original sidebar in the DOM for existing portal.js selectors. */
+#chapterOne .layout:has(#home.active),
+#chapterOne .layout:has(#what-is-js.active){display:block;max-width:1240px;margin:0 auto;}
+#chapterOne .layout:has(#home.active) > aside,
+#chapterOne .layout:has(#what-is-js.active) > aside{display:none!important;}
+#chapterOne .layout:has(#home.active) > main,
+#chapterOne .layout:has(#what-is-js.active) > main{width:100%;max-width:1200px;margin:0 auto;padding:0 20px;min-width:0;}
+#chapterOne #home .chapter-intro-reader,
+#chapterOne #what-is-js .book-reader{width:100%;max-width:1200px;margin:28px auto;}
+#chapterOne #home .chapter-intro-reader .reading-card,
+#chapterOne #what-is-js .reading-card{background:#fffdf7;border:1px solid #dfcdb4;border-radius:17px;padding:clamp(22px,4vw,48px);min-height:310px;box-shadow:0 12px 24px #6c4e2d15;}
+#chapterOne #home .chapter-intro-reader h2,
+#chapterOne #what-is-js .reading-card h2{font-family:Georgia,serif;color:#4d3927;}
+#chapterOne #home .chapter-intro-reader .reading-track,
+#chapterOne #what-is-js .book-reader .reading-track{margin-top:24px;}
+#chapterOne #home .chapter-intro-reader .reading-controls,
+#chapterOne #what-is-js .book-reader .reading-controls{margin-top:16px;}
+#chapterOne #what-is-js .analogy{background:#faf2e5;border:1px solid #c9a981;border-radius:12px;padding:16px 18px;color:#624c35;}
+#chapterOne .layout:has(#home.active) .lesson-completion-area,
+#chapterOne .layout:has(#what-is-js.active) .lesson-completion-area{display:none!important;}
+
+/* Dashboard chrome and book interaction. */
+#dashboardView {padding:0 0 24px}
+#dashboardView .portal-inner {max-width:none;isolation:isolate}
+#dashboardView .dashboard-header {background:#63472f;padding:5px clamp(20px,5vw,80px);margin:0 0 24px;min-height:40px;box-shadow:0 3px 14px #49372220;position:relative;z-index:2}
+.dashboard-identity {display:flex;align-items:center;gap:14px;min-width:0}
+#dashboardView .dashboard-header h1 {font:700 clamp(18px,2vw,23px)/1.2 Georgia,serif;color:#fff1d5;margin:0;overflow-wrap:anywhere}
+.header-star {color:#e4c898;font-size:25px;line-height:1}
+#dashboardView .dashboard-header .profile-edit,#dashboardView .dashboard-header .logout {background:transparent;color:#fff1d5;border-color:#c9a98180}
+#dashboardView .dashboard-header .profile-edit:hover,#dashboardView .dashboard-header .logout:hover {background:#ffffff16}
+#dashboardView .dashboard-header .logout {width:32px;height:32px;flex-basis:32px;padding:5px}
+#dashboardView .dashboard-header .profile-edit {padding:6px 14px;font-size:12px}
+#dashboardView .dashboard-header button:focus-visible {outline:2px solid #fff1d5;outline-offset:4px}
+#dashboardView .book-cover {position:relative;isolation:isolate;margin:auto auto 24px;flex:1;width:min(440px,70%);max-height:min(620px,calc(100dvh - 140px));transform:none}
+#dashboardView .book-display::before {content:'';position:absolute;z-index:-1;pointer-events:none;width:min(860px,110vw);aspect-ratio:1;background:var(--book-circle-rings) center/contain no-repeat;left:50%;top:50%;opacity:0;transform:translate(-50%,-50%) scale(.82);transition:opacity .35s ease,transform .5s ease}
+#dashboardView .book-display:hover::before,#dashboardView .book-display:has(.book-cover:focus-visible)::before {opacity:1;transform:translate(-50%,-50%) scale(1.06)}
+#dashboardView .book-cover:focus-visible {outline:2px solid #a58a69;outline-offset:8px}
+#dashboardView .book-spread {width:calc(100% - 100px);max-width:1080px;margin:0 auto;max-height:700px}
+.close-book {align-self:center;flex-shrink:0;margin:14px 0 0;padding:9px 20px;border:1px solid #a58a69;border-radius:24px;background:#fff8ed;color:#63472f;font:600 14px Arial,sans-serif;cursor:pointer}
+.close-book:hover {background:#eadbc4}
+#dashboardView .book-turn-sheet {position:absolute;left:50%;top:0;width:50%;height:100%;z-index:4;transform-origin:left center;backface-visibility:hidden;pointer-events:none;box-shadow:-12px 6px 26px #49372230;will-change:transform}
+.chapter-bookmarks {z-index:5}
+.close-book:focus-visible {outline:2px solid #846344;outline-offset:3px}
+@media(max-width:600px){#dashboardView .dashboard-header{padding:5px 16px;margin-bottom:18px;gap:12px}.dashboard-identity{gap:8px}.header-star{font-size:26px}#dashboardView .book-spread{width:calc(100% - 44px)}#dashboardView .book-cover{width:70%;margin-bottom:18px}.close-book{margin-top:10px}}
+@media(prefers-reduced-motion:reduce){#dashboardView .book-display::before{transition:none}}
+
+#dashboardView .book-display::after {content:'';position:absolute;z-index:-1;pointer-events:none;width:min(860px,110vw);aspect-ratio:1;background:var(--book-circle-details) center/contain no-repeat;left:50%;top:50%;opacity:0;translate:-50% -50%;scale:.82;animation:bookRaysTurn 45s linear infinite;animation-play-state:paused;transition:opacity .35s ease,scale .5s ease}
+#dashboardView .book-display:hover::after,#dashboardView .book-display:has(.book-cover:focus-visible)::after {opacity:1;scale:1.06;animation-play-state:running}
+@keyframes bookRaysTurn {from{rotate:0deg}to{rotate:360deg}}
+:root { --book-circle-rings:url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%20800%20800%22%20fill%3D%22none%22%20stroke%3D%22%23a58a69%22%20stroke-width%3D%223%22%20stroke-linecap%3D%22round%22%3E%3Ccircle%20cx%3D%22400%22%20cy%3D%22400%22%20r%3D%22282%22%20stroke-dasharray%3D%221%2011%22%2F%3E%3Ccircle%20cx%3D%22400%22%20cy%3D%22400%22%20r%3D%22316%22%20stroke-dasharray%3D%221%2012%22%2F%3E%3C%2Fsvg%3E"); --book-circle-details:url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%20800%20800%22%20fill%3D%22none%22%20stroke%3D%22%23a58a69%22%20stroke-width%3D%222.5%22%20stroke-linecap%3D%22round%22%20stroke-dasharray%3D%22.5%206%22%3E%3Ccircle%20cx%3D%22400.00%22%20cy%3D%2248.00%22%20r%3D%2216%22%2F%3E%3Ccircle%20cx%3D%22400.00%22%20cy%3D%2248.00%22%20r%3D%2223%22%2F%3E%3Ccircle%20cx%3D%22581.50%22%20cy%3D%2285.63%22%20r%3D%2222%22%2F%3E%3Ccircle%20cx%3D%22581.50%22%20cy%3D%2285.63%22%20r%3D%2229%22%2F%3E%3Ccircle%20cx%3D%22701.38%22%20cy%3D%22226.00%22%20r%3D%2218%22%2F%3E%3Ccircle%20cx%3D%22701.38%22%20cy%3D%22226.00%22%20r%3D%2225%22%2F%3E%3Ccircle%20cx%3D%22752.00%22%20cy%3D%22400.00%22%20r%3D%2225%22%2F%3E%3Ccircle%20cx%3D%22752.00%22%20cy%3D%22400.00%22%20r%3D%2232%22%2F%3E%3Ccircle%20cx%3D%22714.37%22%20cy%3D%22581.50%22%20r%3D%2216%22%2F%3E%3Ccircle%20cx%3D%22714.37%22%20cy%3D%22581.50%22%20r%3D%2223%22%2F%3E%3Ccircle%20cx%3D%22574.00%22%20cy%3D%22701.38%22%20r%3D%2222%22%2F%3E%3Ccircle%20cx%3D%22574.00%22%20cy%3D%22701.38%22%20r%3D%2229%22%2F%3E%3Ccircle%20cx%3D%22400.00%22%20cy%3D%22752.00%22%20r%3D%2218%22%2F%3E%3Ccircle%20cx%3D%22400.00%22%20cy%3D%22752.00%22%20r%3D%2225%22%2F%3E%3Ccircle%20cx%3D%22218.50%22%20cy%3D%22714.37%22%20r%3D%2225%22%2F%3E%3Ccircle%20cx%3D%22218.50%22%20cy%3D%22714.37%22%20r%3D%2232%22%2F%3E%3Ccircle%20cx%3D%2298.62%22%20cy%3D%22574.00%22%20r%3D%2216%22%2F%3E%3Ccircle%20cx%3D%2298.62%22%20cy%3D%22574.00%22%20r%3D%2223%22%2F%3E%3Ccircle%20cx%3D%2248.00%22%20cy%3D%22400.00%22%20r%3D%2222%22%2F%3E%3Ccircle%20cx%3D%2248.00%22%20cy%3D%22400.00%22%20r%3D%2229%22%2F%3E%3Ccircle%20cx%3D%2285.63%22%20cy%3D%22218.50%22%20r%3D%2218%22%2F%3E%3Ccircle%20cx%3D%2285.63%22%20cy%3D%22218.50%22%20r%3D%2225%22%2F%3E%3Ccircle%20cx%3D%22226.00%22%20cy%3D%2298.62%22%20r%3D%2225%22%2F%3E%3Ccircle%20cx%3D%22226.00%22%20cy%3D%2298.62%22%20r%3D%2232%22%2F%3E%3C%2Fsvg%3E"); }
+#authView.portal { position:relative; isolation:isolate; overflow:hidden; }
+#authView .auth-book-shell { position:relative; z-index:1; }
+.book-bg-rings { position:absolute; inset:0; overflow:hidden; pointer-events:none; }
+.dashboard-rings, .chapter-rings { z-index:-1; opacity:.60; }
+.dashboard-workspace:has(.book-spread.is-open) .dashboard-rings { opacity:.72; }
+:is(.dashboard-rings,.chapter-rings) .book-bg-ring { border-width:2px; }
+:is(.dashboard-rings,.chapter-rings) .book-bg-ring::after { border-width:2px; }
+.book-bg-ring { position:absolute; top:var(--y); left:var(--x); width:var(--size); aspect-ratio:1; translate:-50% -50%; border:3px dotted #a58a697a; border-radius:50%; animation:bookBgRingDrift var(--time,18s) ease-in-out var(--delay,0s) infinite alternate; }
+.book-bg-ring::after { content:''; position:absolute; inset:var(--inset,13px); border:2px dotted #a58a6963; border-radius:50%; }
+.book-bg-ring.is-large { border-width:4px; border-color:#a58a69a3; --inset:clamp(12px,1.2vw,24px); }
+.book-bg-ring.is-large::after { border-width:3px; }
+@keyframes bookBgRingDrift { from { transform:translate(-8px,6px) rotate(-10deg); } to { transform:translate(8px,-6px) rotate(10deg); } }
+@media (prefers-reduced-motion:reduce) { .book-bg-ring { animation:none; } }
+@media(prefers-reduced-motion:reduce){#dashboardView .book-display::after{animation:none;transition:none}}
+/* Keep the entire rotating halo underneath the opaque book cover. */
+#dashboardView .book-cover {isolation:auto}
+#dashboardView .book-display::before {opacity:1;translate:-50% -50%;transform:none;scale:1;animation:bookRaysTurn 65s linear infinite reverse;transition:scale .5s ease}
+#dashboardView .book-display::after {opacity:1;scale:1;animation-play-state:running;transition:scale .5s ease}
+#dashboardView .book-display:hover::before,#dashboardView .book-display:has(.book-cover:focus-visible)::before {transform:none;scale:1.06}
+@media(prefers-reduced-motion:reduce){#dashboardView .book-display::before,#dashboardView .book-display::after{animation:none;transition:none}}
+
+/* The halo has its own layer so tilting the cover keeps it behind the book. */
+#dashboardView .book-display {position:relative;isolation:isolate;flex:1;min-height:0;width:min(440px,70%);max-height:min(620px,calc(100dvh - 140px));margin:auto auto 24px}
+#dashboardView .book-display .book-cover {position:relative;z-index:1;width:100%;height:100%;max-height:none;margin:0;transition:transform .4s ease}
+#dashboardView .book-display::before,#dashboardView .book-display::after {width:min(1010px,115vw,125dvh);opacity:.62;scale:1;transition:opacity .4s ease,scale .5s ease}
+#dashboardView .book-display:hover::before,#dashboardView .book-display:hover::after,#dashboardView .book-display:has(.book-cover:focus-visible)::before,#dashboardView .book-display:has(.book-cover:focus-visible)::after {opacity:1;scale:1.08}
+#dashboardView .book-display .book-cover:hover,#dashboardView .book-display .book-cover:focus-visible {transform:translateY(-5px) rotate(-1deg)}
+@media(max-width:600px){#dashboardView .book-display{margin-bottom:18px}}
+@media(prefers-reduced-motion:reduce){#dashboardView .book-display::before,#dashboardView .book-display::after{animation:none;transition:none}#dashboardView .book-display .book-cover{transition:none}#dashboardView .book-display .book-cover:hover,#dashboardView .book-display .book-cover:focus-visible{transform:none}}
+/* Account sidebar and centered journal workspace. */
+#dashboardView {padding:0}
+#dashboardView .portal-inner {display:grid;grid-template-columns:210px minmax(0,1fr);height:100%;width:100%}
+#dashboardView .dashboard-sidebar {position:relative;top:auto;display:flex;flex-direction:column;align-items:stretch;justify-content:space-between;flex-wrap:nowrap;height:100%;min-height:0;margin:0;padding:32px 22px;background:#63472f;border-radius:0;box-shadow:4px 0 18px #49372218;gap:24px}
+#dashboardView .dashboard-sidebar .dashboard-identity {flex-direction:column;align-items:flex-start;gap:16px}
+#dashboardView .dashboard-sidebar .header-star {font-size:36px}
+#dashboardView .dashboard-sidebar h1 {font-size:24px;line-height:1.3}
+#dashboardView .dashboard-sidebar .account-actions {flex-direction:column;align-items:stretch;gap:14px}
+#dashboardView .dashboard-sidebar .profile-edit {padding:12px 14px;font-size:14px}
+#dashboardView .dashboard-sidebar .logout {align-self:flex-start;width:40px;height:40px;flex-basis:40px}
+.dashboard-workspace {position:relative;display:flex;flex-direction:column;align-items:center;min-width:0;min-height:0;height:100%;padding:32px 28px;overflow:hidden;isolation:isolate}
+#dashboardView .dashboard-workspace .book-display {margin:auto;max-height:min(620px,calc(100dvh - 80px))}
+#dashboardView .dashboard-workspace .book-spread {width:calc(100% - 44px);margin:auto;max-height:700px}
+#dashboardView .dashboard-workspace .close-book {margin-top:16px}
+@media(max-width:900px){#dashboardView .portal-inner{grid-template-columns:160px minmax(0,1fr)}#dashboardView .dashboard-sidebar{padding:24px 16px}#dashboardView .dashboard-sidebar h1{font-size:20px}.dashboard-workspace{padding:24px 14px}}
+@media(max-width:600px){#dashboardView .portal-inner{grid-template-columns:100px minmax(0,1fr)}#dashboardView .dashboard-sidebar{padding:20px 10px}#dashboardView .dashboard-sidebar h1{font-size:16px}#dashboardView .dashboard-sidebar .profile-edit{padding:10px 6px;font-size:12px}.dashboard-workspace{padding:24px 8px}#dashboardView .dashboard-workspace .book-display{width:85%}#dashboardView .dashboard-workspace .book-spread{width:calc(100% - 24px)}#dashboardView .dashboard-workspace .cover-title{font-size:clamp(20px,4vw,28px)}#dashboardView .dashboard-workspace .book-cover{padding:20px 12px}}
+/* Close-book ribbon on the left page's outer edge. */
+#dashboardView .dashboard-workspace .close-book {position:absolute;left:-18px;top:24px;z-index:5;margin:0;width:36px;min-height:116px;padding:14px 9px 24px;writing-mode:vertical-rl;align-self:auto;border:0;border-radius:5px 5px 0 0;background:#63472f;color:#fff1d5;box-shadow:-3px 5px 9px #49372225;line-height:1.2}
+#dashboardView .dashboard-workspace .close-book::after {content:'';position:absolute;left:0;bottom:-13px;border-left:18px solid #63472f;border-right:18px solid #63472f;border-bottom:13px solid transparent}
+#dashboardView .dashboard-workspace .close-book:hover {background:#846344}
+#dashboardView .dashboard-workspace .close-book:hover::after {border-left-color:#846344;border-right-color:#846344}
+@media(max-width:600px){#dashboardView .dashboard-workspace .close-book{left:-10px;top:16px;width:28px;min-height:100px;padding:12px 6px 18px;font-size:12px}#dashboardView .dashboard-workspace .close-book::after{border-left-width:14px;border-right-width:14px}}
+/* Journal-inspired account rail. */
+#dashboardView .dashboard-sidebar {background:linear-gradient(155deg,#705238 0%,#63472f 55%,#503b2a 100%);border-right:1px solid #c9a98150;padding-top:38px;padding-bottom:26px}
+#dashboardView .dashboard-sidebar::before {content:'';position:absolute;inset:12px;border:1px solid #d8bb8c24;border-radius:5px;pointer-events:none}
+#dashboardView .dashboard-sidebar .dashboard-identity {gap:14px;padding-bottom:26px;border-bottom:1px solid #d8bb8c40}
+#dashboardView .dashboard-sidebar .header-star {display:grid;place-items:center;width:54px;height:54px;border:1px solid #d8bb8c60;border-radius:50%;background:#fff1d508;font-size:30px}
+.sidebar-kicker {color:#d8bb8c;font-size:10px;letter-spacing:.17em;text-transform:uppercase;margin-top:8px}
+#dashboardView .dashboard-sidebar h1 {font-size:25px;letter-spacing:-.02em}
+.sidebar-caption {color:#d4bfa3;font:italic 14px/1.6 Georgia,serif;margin:0}
+#dashboardView .dashboard-sidebar .account-actions {position:relative;border-top:1px solid #d8bb8c40;padding-top:20px;gap:10px}
+#dashboardView .dashboard-sidebar .profile-edit,#dashboardView .dashboard-sidebar .logout {display:flex;align-items:center;justify-content:space-between;gap:10px;align-self:stretch;width:100%;height:auto;min-height:44px;flex:0 0 auto;padding:12px 13px;border-radius:9px;font-size:13px;line-height:1.3;text-align:left;transition:background .2s,border-color .2s}
+#dashboardView .dashboard-sidebar .profile-edit {background:#fff1d510;border-color:#d8bb8c70}
+#dashboardView .dashboard-sidebar .logout {border-color:transparent;background:transparent;color:#e4cdb0}
+#dashboardView .dashboard-sidebar .account-actions button:hover {background:#fff1d51c;border-color:#d8bb8c90}
+#dashboardView .dashboard-sidebar .account-actions svg {width:18px;height:18px;flex-shrink:0}
+@media(max-width:900px){#dashboardView .dashboard-sidebar h1{font-size:20px}#dashboardView .dashboard-sidebar .profile-edit,#dashboardView .dashboard-sidebar .logout{padding:10px;font-size:12px}}
+@media(max-width:600px){#dashboardView .dashboard-sidebar{padding:24px 10px 20px}#dashboardView .dashboard-sidebar::before{inset:5px}#dashboardView .dashboard-sidebar h1{font-size:16px}.sidebar-kicker{font-size:8px;letter-spacing:.08em}.sidebar-caption{font-size:12px}#dashboardView .dashboard-sidebar .profile-edit,#dashboardView .dashboard-sidebar .logout{padding:10px 5px;gap:4px;font-size:11px}#dashboardView .dashboard-sidebar .account-actions svg{width:14px;height:14px}}
+.profile-quote {margin:clamp(18px,5vh,44px) 0 0;color:#947b5d;font:italic 17px/1.6 Georgia,serif}
+#dashboardView .book-page-label {margin-bottom:12px;font-size:10px;letter-spacing:.15em}
+#dashboardView .book-page .chapter-card {padding:18px}
+#dashboardView .book-page .chapter-card h2 {font-size:21px;margin-bottom:10px}
+#dashboardView .book-page .chapter-card > p {font-size:14px;line-height:1.5;margin-bottom:10px}
+#dashboardView .book-page .chapter-card .progress-track {height:7px;margin:10px 0}
+.chapter-overview {border-top:1px solid #dfcfb8;margin:12px 0;padding-top:12px}
+.chapter-visual {display:flex;align-items:center;gap:14px;margin-bottom:14px}
+.chapter-ring {--progress:0%;width:58px;height:58px;flex-shrink:0;display:grid;place-items:center;border-radius:50%;background:conic-gradient(#846344 var(--progress),#e9dfcc 0);position:relative}
+.chapter-ring::before {content:'';position:absolute;inset:6px;background:#fffcf6;border-radius:50%}
+.chapter-ring span {position:relative;font-size:12px;font-weight:bold;color:#6b4e31}
+.chapter-visual strong {font-size:14px;color:#6b4e31}
+.chapter-visual small {display:block;font-size:11px;color:#947b5d;margin-top:2px}
+.outline-heading {display:flex;justify-content:space-between;gap:8px;font-size:12px;color:#806a50;margin-bottom:8px}
+.outline-range {font-size:11px}
+#dashboardView .topic-preview {list-style:none;margin:0;padding:0;display:grid;gap:6px}
+#dashboardView .topic-preview li {display:flex;align-items:center;gap:10px;margin:0;font-size:13px;line-height:1.3}
+.topic-marker {display:grid;place-items:center;width:24px;height:24px;flex-shrink:0;border-radius:50%;border:1px solid #dfcfb8;color:#947b5d;font-size:10px}
+.topic-done .topic-marker {background:#e6efe3;border-color:#8fa987;color:#43613a}
+.more-topics {background:transparent;border:0;color:#846344;padding:8px 0 0;font:600 12px Arial,sans-serif;cursor:pointer}
+.more-topics:hover {text-decoration:underline}
+.more-topics:focus-visible {outline:2px solid #846344;outline-offset:3px}
+@media(max-height:760px){#dashboardView .book-page .chapter-card{padding:12px}#dashboardView .book-page .chapter-card h2{font-size:19px}#dashboardView .book-page .chapter-card > p{font-size:12px}.chapter-overview{margin:8px 0;padding-top:8px}.chapter-visual{margin-bottom:8px}.chapter-ring{width:46px;height:46px}#dashboardView .topic-preview{gap:4px}#dashboardView .topic-preview li{font-size:12px}.topic-marker{height:20px;width:20px}}
+/* Profile lives in the account sidebar; the bookmark hangs from the book's top. */
+#dashboardView .portal-inner {grid-template-columns:260px minmax(0,1fr)}
+#dashboardView .dashboard-sidebar {padding:28px 24px 24px;gap:18px}
+#dashboardView .dashboard-sidebar .dashboard-identity {display:block;border-bottom:0;padding:0;min-height:0}
+#dashboardView .dashboard-sidebar .book-page-label {color:#d8bb8c;margin:0 0 12px;font-size:10px}
+#dashboardView .dashboard-sidebar h2 {font:700 24px/1.3 Georgia,serif;color:#fff1d5;margin:0 0 16px}
+#dashboardView .dashboard-sidebar .profile-avatar {width:72px;height:72px;margin:0 0 18px;overflow:hidden;background:#eadbc4;color:#63472f;font-size:36px}
+#dashboardView .dashboard-sidebar .profile-line {border-color:#d8bb8c35;padding:12px 0;color:#fff1d5;font-size:14px;line-height:1.5}
+#dashboardView .dashboard-sidebar .profile-label {color:#d8bb8c;font-size:10px;margin-bottom:4px}
+#dashboardView .dashboard-sidebar .profile-quote {font-size:15px;color:#d4bfa3;margin:22px 0 0}
+#dashboardView .dashboard-workspace .close-book {left:16px;top:-12px;min-height:100px;padding-top:18px}
+#dashboardView .book-page.left {padding-left:72px}
+.journal-emblem {font-size:64px;color:#b49a77;margin:28px 0 12px}
+.journal-intro {font:italic 24px/1.5 Georgia,serif;color:#806a50}
+.journal-summary {border-top:1px solid #dfcfb8;border-bottom:1px solid #dfcfb8;padding:18px 0;margin:26px 0;font-size:14px}
+.journal-hint {color:#947b5d;font-size:14px;max-width:280px}
+@media(max-width:1000px){#dashboardView .portal-inner{grid-template-columns:210px minmax(0,1fr)}#dashboardView .dashboard-sidebar{padding:24px 18px}#dashboardView .dashboard-sidebar h2{font-size:21px}#dashboardView .book-page.left{padding-left:60px}.journal-intro{font-size:20px}}
+@media(max-height:760px){#dashboardView .dashboard-sidebar .profile-avatar{width:52px;height:52px;margin-bottom:8px}#dashboardView .dashboard-sidebar .profile-line{padding:8px 0;font-size:12px}#dashboardView .dashboard-sidebar .profile-quote{margin-top:12px}.journal-emblem{font-size:42px;margin:16px 0 8px}.journal-summary{margin:16px 0;padding:12px 0}}
+@media(max-width:600px){#dashboardView .portal-inner{grid-template-columns:130px minmax(0,1fr)}#dashboardView .dashboard-sidebar{padding:18px 10px}#dashboardView .dashboard-sidebar h2{font-size:18px}#dashboardView .dashboard-sidebar .profile-line{font-size:11px}#dashboardView .dashboard-sidebar .profile-quote{font-size:12px}#dashboardView .book-page.left{padding-left:38px}#dashboardView .dashboard-workspace .close-book{left:5px;top:-10px}.journal-intro{font-size:16px}.journal-hint,.journal-summary{font-size:11px}}
+#dashboardView .book-page.left.journal-message-page {display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;gap:28px;padding:48px 36px}
+.journal-message-star {font-size:36px;color:#b49a77}
+.journal-message-lines {margin:0;font:italic clamp(22px,2.4vw,34px)/1.5 Georgia,serif;color:#806a50}
+.journal-message-hint {max-width:290px;margin:0;color:#947b5d;font-size:15px;line-height:1.8}
+@media(max-width:600px){#dashboardView .book-page.left.journal-message-page{padding:36px 14px;gap:18px}.journal-message-lines{font-size:20px}.journal-message-hint{font-size:12px}.journal-message-star{font-size:26px}}
+#dashboardView .book-spread.is-open {animation:none}
+/* A two-sided sheet crosses the spine while the next chapter remains underneath. */
+#dashboardView .book-turn-sheet {transform-style:preserve-3d;backface-visibility:visible;background:transparent;box-shadow:none;overflow:visible;filter:none}
+#dashboardView .book-turn-sheet > .book-page {position:absolute;inset:0;width:100%;height:100%;margin:0;backface-visibility:hidden;box-sizing:border-box;box-shadow:0 8px 28px #49372230}
+#dashboardView .book-turn-sheet > .turn-front {transform:rotateY(0deg)}
+#dashboardView .book-turn-sheet > .turn-back {transform:rotateY(180deg)}
+#dashboardView .book-turn-sheet::after {content:'';position:absolute;inset:0;pointer-events:none;background:linear-gradient(90deg,#49372218,transparent 25%,#4937220a);transform:translateZ(1px);backface-visibility:hidden}
+.journal-message-content {display:flex;flex-direction:column;align-items:center;gap:28px}
+.contents-intro {font-size:14px;color:#947b5d;margin:14px 0 24px}
+.contents-entry {display:flex;align-items:flex-start;gap:12px;width:100%;padding:22px 0;border:0;border-bottom:1px solid #dfcfb8;background:transparent;text-align:left;color:#63472f;cursor:pointer}
+.contents-entry:hover {background:#eadbc430}
+.contents-number {font:italic 26px Georgia,serif;color:#b49a77}
+.contents-entry-body {flex:1;min-width:0}
+.contents-entry-body strong {display:block;font:700 20px/1.4 Georgia,serif}
+.contents-topics {display:block;margin-top:10px;font:13px/1.8 Arial,sans-serif;color:#947b5d}
+.contents-page {font:italic 18px Georgia,serif;color:#947b5d;padding-top:6px}
+.spread-navigation {position:absolute;bottom:12px;right:28px;z-index:5;border:0;border-radius:6px;background:#fffdf6;color:#846344;padding:8px 12px;font:600 12px Arial,sans-serif;cursor:pointer}
+.spread-navigation:hover {background:#eadbc4}
+.spread-navigation:focus-visible,.contents-entry:focus-visible {outline:2px solid #846344;outline-offset:3px}
+#dashboardView .book-page.chapter-spread-page {padding:26px 24px 48px}
+#dashboardView .book-page.left.chapter-spread-page {padding-top:112px}
+#dashboardView .chapter-spread-page .chapter-card {padding:0;border:0;box-shadow:none;background:transparent}
+@media(max-height:760px){#dashboardView .book-page.chapter-spread-page{padding:20px 20px 42px}#dashboardView .book-page.left.chapter-spread-page{padding-top:24px;padding-left:60px}.contents-entry{padding:14px 0}.contents-intro{margin:10px 0}.contents-topics{font-size:12px;line-height:1.6}.contents-entry-body strong{font-size:18px}}
+@media(max-width:760px){#dashboardView .book-spread.is-open{grid-template-columns:repeat(2,minmax(0,1fr))}#dashboardView .book-page.chapter-spread-page{padding:20px 12px 46px}#dashboardView .book-page.left.chapter-spread-page{padding-top:112px}.contents-entry{gap:8px;padding:14px 0}.contents-entry-body strong{font-size:16px}.contents-topics{font-size:11px}.contents-number{font-size:20px}.contents-page{display:none}.spread-navigation{right:10px;font-size:11px}.journal-message-content{gap:18px}}
+/* Compact chapter workspace: navigation stays visible while readers fit the viewport. */
+:is(#chapterOne,#chapterTwo) {height:100dvh;display:flex;flex-direction:column;overflow:hidden;background:#eee7db}
+:is(#chapterOne,#chapterTwo) .chapter-toolbar {flex-shrink:0;min-height:54px;padding:10px clamp(16px,4vw,56px);gap:14px;flex-wrap:nowrap;background:#fffdf6;border-bottom:1px solid #dfcfb8;font-size:14px}
+:is(#chapterOne,#chapterTwo) .chapter-toolbar .secondary {background:#f1e6d6;color:#63472f;border:1px solid #d8c3a5;padding:9px 14px;font-size:12px}
+:is(#chapterOne,#chapterTwo) .chapter-toolbar .logout {margin-left:auto}
+:is(#chapterOne,#chapterTwo) .chapter-toolbar .muted {color:#947b5d;font-size:12px}
+:is(#chapterOne,#chapterTwo) > header {flex-shrink:0;padding:18px clamp(16px,4vw,56px);background:#63472f}
+:is(#chapterOne,#chapterTwo) > header h1 {font:700 clamp(24px,3vw,32px)/1.2 Georgia,serif;margin:0 0 6px;color:#fff1d5}
+:is(#chapterOne,#chapterTwo) > header .badge {font-size:10px;letter-spacing:.08em;padding:3px 9px;margin-bottom:8px}
+:is(#chapterOne,#chapterTwo) > header p {max-width:none;font-size:13px;color:#e4cdb0;margin:0;line-height:1.5}
+#chapterOne .layout,#chapterOne .layout:has(#home.active),#chapterOne .layout:has(#what-is-js.active),#chapterTwo .factory-shell {flex:1;min-height:0;width:100%;max-width:1280px;margin:18px auto;padding:0 24px;gap:18px;grid-template-columns:230px minmax(0,1fr)}
+#chapterOne .layout:has(#home.active),#chapterOne .layout:has(#what-is-js.active) {display:flex}
+#chapterOne .layout > main,#chapterOne .layout:has(#home.active) > main,#chapterOne .layout:has(#what-is-js.active) > main {display:flex;flex-direction:column;min-height:0;padding:0;max-width:none}
+#chapterOne .layout > aside,#chapterTwo .factory-nav {position:static;min-height:0;max-height:100%;overflow:auto;padding:14px;background:#fffaf0}
+#chapterOne aside h2,#chapterTwo .factory-nav h2 {font-size:21px;margin-bottom:10px}
+#chapterOne .tab-button,#chapterTwo .factory-nav button {font-size:12px;padding:9px}
+#chapterOne .lesson.active {display:flex;flex-direction:column;flex:1;min-height:0}
+#chapterOne .book-reader,#chapterOne #home .chapter-intro-reader,#chapterOne #what-is-js .book-reader {display:flex;flex-direction:column;flex:1;min-height:0;width:100%;max-width:none;margin:0}
+#chapterOne .reading-stage {flex:1;min-height:0}
+#chapterOne .book-reader .reading-card,#chapterOne #home .chapter-intro-reader .reading-card,#chapterOne #what-is-js .reading-card {height:100%;min-height:0;margin:0;padding:24px 28px;overflow:auto}
+:is(#chapterOne,#chapterTwo) .reading-card h2 {font-size:clamp(22px,2.4vw,29px)}
+:is(#chapterOne,#chapterTwo) .reading-card h3 {font-size:21px;margin:12px 0 8px}
+:is(#chapterOne,#chapterTwo) .reading-card p,:is(#chapterOne,#chapterTwo) .reading-card li {font-size:14px;line-height:1.6}
+:is(#chapterOne,#chapterTwo) .reading-controls {flex-shrink:0;margin:10px 0 0}
+:is(#chapterOne,#chapterTwo) .reading-track,#chapterOne #home .chapter-intro-reader .reading-track {flex-shrink:0;margin-top:12px;height:6px}
+:is(#chapterOne,#chapterTwo) .reading-meta {flex-shrink:0;font-size:11px}
+:is(#chapterOne,#chapterTwo) .lesson-completion-area {flex-shrink:0;margin:12px 0 0;gap:8px}
+:is(#chapterOne,#chapterTwo) .lesson-completion-area button {min-height:36px;padding:8px 12px;font-size:12px}
+:is(#chapterOne,#chapterTwo) footer {display:none}
+#chapterTwo .factory-introductions {flex:1;min-height:0;display:flex;flex-direction:column;width:100%;max-width:1100px;margin:18px auto;padding:0 24px}
+#chapterTwo .factory-intro-card {flex:1;min-height:0;overflow:auto;padding:24px 28px}
+#chapterTwo .factory-intro-card h2 {font-size:28px;margin:8px 0 14px}
+#chapterTwo .factory-intro-card p {font-size:14px}
+#chapterTwo .factory-content {display:flex;flex-direction:column;min-height:0}
+#chapterTwo .factory-reader {flex:1;min-height:0;display:flex;flex-direction:column}
+#chapterTwo .factory-reader .reading-card {flex:1;min-height:0;margin:0;overflow:auto;padding:24px}
+#chapterTwo .factory-reader .reading-card:not(.current) {display:none}
+@media(max-width:760px){:is(#chapterOne,#chapterTwo) .chapter-toolbar{gap:8px;padding:8px 12px;flex-wrap:wrap}:is(#chapterOne,#chapterTwo) .chapter-toolbar strong{font-size:12px}:is(#chapterOne,#chapterTwo) .chapter-toolbar .muted{display:none}:is(#chapterOne,#chapterTwo)>header{padding:12px 18px}:is(#chapterOne,#chapterTwo)>header p{display:none}#chapterOne .layout,#chapterTwo .factory-shell{grid-template-columns:150px minmax(0,1fr);padding:0 12px;gap:10px;margin:12px auto}#chapterOne .book-reader .reading-card,#chapterOne #home .chapter-intro-reader .reading-card{padding:18px}#chapterTwo .factory-introductions{padding:0 12px;margin:12px auto}}
+/* Chapter sidebars replace the horizontal toolbar and banner. */
+:is(#chapterOne,#chapterTwo) {display:grid;grid-template-columns:250px minmax(0,1fr);isolation:isolate;background:#eee7db}
+:is(#chapterOne,#chapterTwo) .chapter-rail {position:relative;top:auto;height:100%;min-height:0;display:flex;flex-direction:column;gap:18px;padding:24px 20px;border:0;border-right:1px solid #c9a98150;border-radius:0;background:linear-gradient(155deg,#705238,#503b2a);color:#fff1d5;overflow:auto;box-shadow:4px 0 18px #49372218}
+.chapter-rail > header {padding:0;background:transparent}
+.chapter-rail > header h1 {font:700 27px/1.25 Georgia,serif;color:#fff1d5;margin:12px 0}
+.chapter-rail > header p {font-size:12px;line-height:1.7;color:#d4bfa3;margin:0}
+.chapter-rail > header .badge {background:transparent;color:#d8bb8c;padding:0;font-size:9px;letter-spacing:.1em;border-radius:0;margin:0}
+.chapter-rail > .muted {color:#d8bb8c;font-size:11px;border-top:1px solid #d8bb8c40;padding-top:14px}
+.chapter-rail > .secondary {background:#fff1d510;border:1px solid #d8bb8c60;color:#fff1d5;padding:11px 12px;font-size:12px;text-align:left}
+.chapter-rail > .logout {margin-top:auto}
+#chapterOne .chapter-rail > aside,#chapterTwo .chapter-rail .factory-nav {position:static;top:auto;min-height:0;overflow:visible;border:0;border-radius:0;padding:0;background:transparent;box-shadow:none}
+#chapterOne .chapter-rail h2,#chapterTwo .chapter-rail h2 {font:700 18px Georgia,serif;color:#eadbc4;margin-bottom:12px}
+#chapterOne .chapter-rail .tab-button,#chapterTwo .chapter-rail .factory-nav button {color:#e4cdb0;font-size:12px;padding:9px 10px;border:0;line-height:1.4}
+#chapterOne .chapter-rail .tab-button.active,#chapterTwo .chapter-rail .factory-nav button.active {background:#fff1d51a;color:#fff1d5}
+#chapterOne .chapter-rail .tab-button:hover:not(:disabled),#chapterTwo .chapter-rail .factory-nav button:hover:not(:disabled) {background:#fff1d510;color:#fff1d5}
+.chapter-workspace {position:relative;isolation:isolate;min-width:0;min-height:0;height:100%;padding:28px clamp(18px,4vw,64px);display:flex;align-items:stretch;justify-content:center;overflow:hidden}
+#chapterOne .chapter-workspace .layout,#chapterOne .chapter-workspace .layout:has(#home.active),#chapterTwo .chapter-workspace .factory-shell {display:flex;flex-direction:column;flex:1;min-height:0;width:100%;max-width:920px;margin:0;padding:0}
+#chapterOne .chapter-workspace .layout > main {height:100%;width:100%}
+#chapterTwo .chapter-workspace .factory-introductions {margin:0;padding:0;width:100%;max-width:920px}
+#chapterTwo .chapter-workspace .factory-content {flex:1;height:100%}
+#chapterOne .chapter-workspace #home .chapter-intro-reader .reading-card {padding:24px}
+#chapterOne .chapter-workspace .reading-card h2 {font-size:27px}
+#chapterOne .chapter-workspace .reading-card li {margin-bottom:4px;font-size:13px}
+#chapterOne .chapter-workspace .reading-card p {font-size:13px;margin-bottom:8px}
+#chapterOne .chapter-workspace .reading-card .notice {padding:12px;margin:10px 0;font-size:13px}
+body:has(#chapterOne:not([hidden]),#chapterTwo:not([hidden])) #dashboardView .book-display::before,body:has(#chapterOne:not([hidden]),#chapterTwo:not([hidden])) #dashboardView .book-display::after {display:none;animation:none}
+@media(max-width:900px){:is(#chapterOne,#chapterTwo){grid-template-columns:200px minmax(0,1fr)}:is(#chapterOne,#chapterTwo) .chapter-rail{padding:20px 14px}.chapter-workspace{padding:20px}.chapter-rail>header h1{font-size:23px}}
+@media(max-width:600px){:is(#chapterOne,#chapterTwo){grid-template-columns:145px minmax(0,1fr)}:is(#chapterOne,#chapterTwo) .chapter-rail{padding:16px 10px;gap:14px}.chapter-rail>header h1{font-size:20px}.chapter-rail>header p{display:none}.chapter-workspace{padding:14px 10px}#chapterOne .chapter-workspace .reading-card h2{font-size:22px}#chapterOne .chapter-workspace #home .chapter-intro-reader .reading-card{padding:16px}}
+/* Keep chapter navigation inside a separately scrolling inset box. */
+:is(#chapterOne,#chapterTwo) .chapter-rail {overflow:hidden}
+.chapter-rail > .back-dashboard,.chapter-rail > header,.chapter-rail > .muted {flex-shrink:0}
+#chapterOne .chapter-rail > .chapter-topics-box,#chapterTwo .chapter-rail > .chapter-topics-box {flex:1;min-height:0;overflow-y:auto;overflow-x:hidden;padding:14px 10px;background:#2c1c1526;border:1px solid #d8bb8c40;border-radius:10px;scrollbar-width:thin;scrollbar-color:#b99a73 #503b2a;overscroll-behavior:contain}
+#chapterOne .chapter-topics-box h2,#chapterTwo .chapter-topics-box h2 {font-size:18px;margin:0 0 12px}
+/* Content-sized lesson cards and a consistent warm code palette. */
+#chapterOne .chapter-workspace .book-reader,#chapterOne .chapter-workspace #home .chapter-intro-reader,#chapterOne .chapter-workspace #what-is-js .book-reader {flex:0 1 auto;max-height:100%;min-height:0}
+#chapterOne .chapter-workspace .reading-stage {flex:0 1 auto;min-height:0;overflow:auto;border-radius:16px;scrollbar-width:thin;scrollbar-color:#b99a73 #f3e7d6}
+#chapterOne .chapter-workspace .book-reader .reading-card,#chapterOne .chapter-workspace #home .chapter-intro-reader .reading-card,#chapterOne .chapter-workspace #what-is-js .reading-card {height:auto;min-height:0;padding:24px 28px;overflow:visible}
+#chapterOne .chapter-workspace .reading-card p,#chapterOne .chapter-workspace .reading-card li {font-size:14px;line-height:1.65}
+#chapterOne .chapter-workspace .reading-card > :last-child {margin-bottom:0}
+#chapterTwo .chapter-workspace .factory-reader {flex:0 1 auto;max-height:100%}
+#chapterTwo .chapter-workspace .factory-reader .reading-card {flex:0 1 auto;min-height:0;max-height:calc(100dvh - 190px);overflow:auto}
+#chapterTwo .chapter-workspace .factory-introductions {flex:0 1 auto;max-height:100%}
+#chapterTwo .chapter-workspace .factory-intro-card {flex:0 1 auto;min-height:0;overflow:auto}
+:is(#chapterOne,#chapterTwo) .book-reader pre,:is(#chapterOne,#chapterTwo) .factory-introductions pre {background:#463528;color:#fff1d5;border:1px solid #6b503a;border-radius:10px;padding:16px 18px;line-height:1.65;font-size:14px;tab-size:2;scrollbar-color:#b99a73 #463528}
+:is(#chapterOne,#chapterTwo) .book-reader code {color:inherit}
+:is(#chapterOne,#chapterTwo) .book-reader .output {background:#f1e6d6;border:1px solid #dfcfb8;border-left:4px solid #a18260;color:#59432e;border-radius:8px;font-size:14px;line-height:1.65}
+:is(#chapterOne,#chapterTwo) .chapter-workspace .reading-controls {margin-top:12px}
+@media(max-width:600px){#chapterOne .chapter-workspace .book-reader .reading-card,#chapterOne .chapter-workspace #home .chapter-intro-reader .reading-card{padding:18px}:is(#chapterOne,#chapterTwo) .book-reader pre{font-size:12px;padding:12px}}
+/* Stable reader frame: only the card's contents scroll. */
+#chapterOne .chapter-workspace .book-reader,#chapterOne .chapter-workspace #home .chapter-intro-reader,#chapterOne .chapter-workspace #what-is-js .book-reader {flex:0 0 auto;height:min(600px,calc(100dvh - 64px));max-height:100%;min-height:0}
+#chapterOne .chapter-workspace .reading-stage {flex:1;min-height:0;overflow:hidden}
+#chapterOne .chapter-workspace .book-reader .reading-card,#chapterOne .chapter-workspace #home .chapter-intro-reader .reading-card,#chapterOne .chapter-workspace #what-is-js .reading-card {height:100%;min-height:0;overflow:auto;scrollbar-width:thin;scrollbar-color:#b99a73 #f3e7d6}
+#chapterTwo .chapter-workspace .factory-reader {flex:0 0 auto;height:min(600px,calc(100dvh - 64px));max-height:100%;min-height:0}
+#chapterTwo .chapter-workspace .factory-reader .reading-card {flex:1;min-height:0;max-height:none;overflow:auto}
+#chapterTwo .chapter-workspace .factory-introductions {flex:0 0 auto;height:min(600px,calc(100dvh - 64px));max-height:100%}
+#chapterTwo .chapter-workspace .factory-intro-card {flex:1;min-height:0;overflow:auto}
+:is(#chapterOne,#chapterTwo) .lesson-completion-area {display:none!important}
+:is(#chapterOne,#chapterTwo) .reading-controls .next-part {background:#697653;border-color:#697653;color:#fffdf6}
+:is(#chapterOne,#chapterTwo) .reading-controls .next-part:hover {background:#53603f;border-color:#53603f}
+:is(#chapterOne,#chapterTwo) .reading-controls button:disabled {cursor:wait}
+/* Center the fixed reader frame, including its progress and navigation. */
+.chapter-workspace {align-items:center}
+#chapterOne .chapter-workspace .layout,#chapterOne .chapter-workspace .layout:has(#home.active),#chapterTwo .chapter-workspace .factory-shell {flex:0 1 auto;height:min(600px,calc(100dvh - 64px));max-height:100%}
+#chapterOne .chapter-workspace .book-reader,#chapterOne .chapter-workspace #home .chapter-intro-reader,#chapterTwo .chapter-workspace .factory-reader {height:100%}
+.datatype-example {margin-top:20px;border-top:1px solid #dfcfb8;padding-top:16px}
+.datatype-example dl {margin:12px 0}
+.datatype-example dl > div {display:flex;gap:16px;padding:9px 12px;background:#f7efe3;border-bottom:1px solid #e4d7c4;font-size:14px}
+.datatype-example dt {min-width:65px;font-weight:600;color:#846344}
+.datatype-example dd {margin:0;color:#5c4833}
+.datatype-example code {color:#6b4e31;background:#eadbc455;padding:2px 4px;border-radius:3px}
+/* Shared definition callouts for both chapters and their introductions. */
+#chapterOne .book-reader .reading-card .definition,#chapterTwo .book-reader .reading-card .definition,#chapterTwo .factory-intro-card .definition {background:#f5eee3;border:0;border-left:5px solid #a18260;border-radius:6px;padding:16px 18px;margin:16px 0;color:#59432e;line-height:1.7}
+#chapterOne .book-reader .reading-card .definition > strong:first-child,#chapterTwo .book-reader .reading-card .definition > strong:first-child,#chapterTwo .factory-intro-card .definition > strong:first-child {display:block;color:#6b4e31;margin-bottom:4px}
+#chapterOne .book-reader .reading-card .definition > :last-child,#chapterTwo .book-reader .reading-card .definition > :last-child,#chapterTwo .factory-intro-card .definition > :last-child {margin-bottom:0}
+/* Use the same code/output formatting and palette in all chapter readers. */
+:is(#chapterOne,#chapterTwo) .chapter-workspace .reading-card h3,:is(#chapterOne,#chapterTwo) .chapter-workspace .factory-intro-card h3 {color:#846344;font:700 20px/1.4 Georgia,serif;margin:18px 0 10px}
+:is(#chapterOne,#chapterTwo) .chapter-workspace pre {background:#463528;color:#fff1d5;border:1px solid #6b503a;border-radius:10px;padding:16px 18px;font-size:14px;line-height:1.65}
+:is(#chapterOne,#chapterTwo) .chapter-workspace .output {background:#f1e6d6;color:#59432e;border:1px solid #dfcfb8;border-left:4px solid #a18260;border-radius:8px;padding:14px 18px;font-size:14px;line-height:1.65}
+:is(#chapterOne,#chapterTwo) .reading-controls .previous-card {cursor:pointer;touch-action:manipulation}
+:is(#chapterOne,#chapterTwo) .reading-controls button:disabled {cursor:default}
+:is(#chapterOne,#chapterTwo) .reading-controls .previous-card:focus-visible {outline:2px solid #846344;outline-offset:3px}
+.course-page { width:min(920px, calc(100% - 32px)); margin:24px auto; }
+.portal-error { position:fixed; right:16px; bottom:16px; z-index:20; max-width:min(420px,calc(100% - 32px)); padding:12px 16px; background:#fff5eb; color:#723f33; border:1px solid #c9a981; border-radius:8px; }
+.portal-error:empty { display:none; }
+#chapterThree { display:grid; grid-template-columns:250px minmax(0,1fr); grid-template-rows:minmax(0,1fr); height:100dvh; overflow:hidden; }
+#chapterThree .chapter-rail { display:flex; flex-direction:column; gap:18px; height:100%; min-height:0; padding:24px 20px; overflow:hidden; border:0; border-right:1px solid #c9a98150; border-radius:0; background:linear-gradient(155deg,#705238,#503b2a); color:#fff1d5; }
+#chapterThree .chapter-rail > .secondary { background:#fff1d510; border:1px solid #d8bb8c60; color:#fff1d5; padding:11px 12px; font-size:12px; text-align:left; }
+#chapterThree .chapter-rail > .secondary:hover { background:#fff1d529; }
+#chapterThree .reading-card .definition { background:#f5eee3; border-left:5px solid #a18260; border-radius:6px; padding:16px 18px; color:#59432e; }
+#chapterThree .chapter-topics-box { flex:1 1 0; min-height:0; overflow-x:hidden; overflow-y:auto; padding:12px 10px; border:1px solid #d8bb8c40; border-radius:10px; background:#2c1c1526; scrollbar-width:thin; scrollbar-color:#b99a73 #503b2a; scrollbar-gutter:stable; overscroll-behavior:contain; }
+#chapterThree .chapter-topics-box h2 { margin:0 0 10px; font:700 18px Georgia,serif; color:#eadbc4; }
+#chapterThree .chapter-topics-box button { display:block; width:100%; background:transparent; border:0; border-radius:8px; color:#fff1d5; padding:9px; font:inherit; font-size:13px; text-align:left; overflow-wrap:anywhere; cursor:pointer; }
+#chapterThree .chapter-topics-box button:is(:hover,[aria-current]) { background:#fff1d526; }
+#chapterThree .pattern-topic > button { font-weight:bold; }
+#chapterThree .pattern-topic + .pattern-topic { border-top:1px solid #d8bb8c40; margin-top:10px; padding-top:10px; }
+#chapterThree .pattern-subtopics { list-style:none; padding-left:8px; }
+#chapterThree .pattern-subtopics button { color:#e4cdb0; padding:7px 8px; font-size:12px; }
+#chapterThree .chapter-workspace { height:auto; align-items:stretch; }
+#chapterThree .book-reader { display:flex; flex-direction:column; width:100%; max-width:920px; min-width:0; min-height:0; }
+#chapterThree .reading-stage { flex:1 1 0; min-height:0; overflow:clip; border-radius:18px; }
+#chapterThree .reading-card { height:100%; min-height:0; overflow-x:hidden; overflow-y:auto; overscroll-behavior:contain; scrollbar-width:thin; scrollbar-color:#b99a73 #f3e7d6; margin:0; }
+#chapterThree .book-reader > :not(.reading-stage) { flex-shrink:0; }
+#chapterThree .reading-card h3 { margin:14px 0 8px; }
+#chapterThree .reading-card :is(ol,ul) { padding-left:24px; }
+#chapterThree .reading-card li { margin:5px 0; }
+#chapterThree .reading-card pre { background:#463528; color:#fff1d5; border-radius:10px; padding:16px; }
+#chapterThree .reading-card .output { background:#f1e6d6; color:#59432e; border-color:#dfcfb8; }
+#chapterThree .reading-controls { flex-wrap:wrap; }
+#chapterThree .reading-controls button { font-size:13px; }
+@media (max-height:580px) {
+    #chapterThree .chapter-rail { gap:10px; padding-block:12px; }
+    #chapterThree .chapter-rail header p { display:none; }
+    #chapterThree .chapter-workspace { padding-block:12px; }
+}
+@media (max-width:760px) {
+    #chapterThree { grid-template-columns:145px minmax(0,1fr); }
+    #chapterThree .chapter-rail { padding:16px 10px; gap:12px; }
+    #chapterThree .chapter-rail h1 { font-size:20px; }
+    #chapterThree .chapter-rail header p { display:none; }
+    #chapterThree .chapter-topics-box { padding:6px; }
+    #chapterThree .reading-card { padding:16px; }
+}
+.course-page .card { margin-top:18px; }
+.course-page h1, .course-page h2 { font-family:Georgia,serif; color:#59432e; }
+.course-page li { margin-bottom:8px; }
+.course-actions { display:flex; flex-wrap:wrap; gap:10px; margin:16px 0; }
+.course-page fieldset { min-width:0; padding:12px 16px; margin-bottom:18px; border:1px solid #dfcfb8; border-radius:8px; }
+.course-page fieldset label { display:flex; align-items:baseline; gap:8px; margin:6px 0; cursor:pointer; }
+.course-page fieldset input { width:auto; }
+.course-page fieldset p { margin:8px 0 0; }
+#assessmentForm > [role="status"]:empty { display:none; }
+#dashboardView .journal-contents { max-height:100%; overflow:auto; }
+#dashboardView .book-page.chapter-spread-page { overflow:auto; }
+#dashboardView .book-page.more-lessons-page { display:grid; place-items:center; text-align:center; }
+.chapter-assessments { display:grid; gap:6px; margin-top:12px; }
+.assessment-row { display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:6px 10px; padding:8px 0; border-top:1px solid #dfcfb8; }
+.assessment-row strong, .assessment-row small { display:block; }
+.assessment-row small { color:#6b4e31; margin-top:3px; }
+.assessment-row button { padding:8px 10px; font-size:12px; }
+.course-page .primary, .chapter-assessments .primary { background:#846344; color:#fffdf6; }
+.course-page .primary:hover, .chapter-assessments .primary:hover:not(:disabled) { background:#63472f; }
+.course-page .secondary, .chapter-assessments .secondary { background:#f1e6d6; color:#63472f; border:1px solid #d8c3a5; }
+.course-page .secondary:hover, .chapter-assessments .secondary:hover:not(:disabled) { background:#e9d5b1; }
+#assessmentView { display:grid; grid-template-columns:250px minmax(0,1fr); min-height:100dvh; }
+#assessmentView .chapter-rail { position:sticky; top:0; align-self:start; display:flex; flex-direction:column; gap:16px; padding:24px 20px; height:100dvh; overflow:auto; border:0; border-right:1px solid #c9a98150; border-radius:0; background:linear-gradient(155deg,#705238,#503b2a); color:#fff1d5; box-shadow:4px 0 18px #49372218; }
+#assessmentView .chapter-rail > * { flex-shrink:0; }
+#assessmentView .chapter-rail header h1 { margin:0; }
+#assessmentView .chapter-rail .secondary { background:#fff1d510; border:1px solid #d8bb8c60; color:#fff1d5; font-size:12px; padding:10px; text-align:left; }
+#assessmentView .chapter-rail .secondary:hover, #assessmentView .chapter-rail [aria-current="page"] { background:#fff1d529; }
+#assessmentView .chapter-rail nav { display:grid; gap:4px; padding:8px; border:1px solid #d8bb8c40; border-radius:10px; background:#2c1c1526; }
+#assessmentView .chapter-rail nav .secondary { border:0; background:transparent; }
+#assessmentView .chapter-rail nav .secondary:is(:hover,[aria-current="page"]) { background:#fff1d529; }
+#assessmentView .chapter-rail nav .secondary:disabled { opacity:.55; cursor:default; background:transparent; }
+.assessment-tracker { border-top:1px solid #d8bb8c60; padding-top:12px; }
+.assessment-tracker h2 { margin:0; font:700 1rem/1.3 Georgia,serif; color:#fff1d5; }
+.assessment-tracker p { margin:4px 0 0; font-size:12px; color:#f0ddc4; }
+.assessment-tracker progress { display:block; width:100%; height:8px; margin:9px 0; overflow:hidden; border:0; border-radius:8px; background:#2f2019; accent-color:#e9d5b1; appearance:none; }
+.assessment-tracker progress::-webkit-progress-bar { background:#2f2019; }
+.assessment-tracker progress::-webkit-progress-value { background:#e9d5b1; }
+.assessment-tracker progress::-moz-progress-bar { background:#e9d5b1; }
+#assessmentView .assessment-content { min-width:0; width:min(920px,100%); margin:0 auto; padding:28px clamp(14px,4vw,44px); }
+#assessmentTitle { margin:0 0 14px; font-family:Georgia,serif; color:#59432e; }
+#assessmentForm { background:#fffdf7; border:1px solid #dfcdb4; padding:clamp(14px,3vw,28px); }
+#assessmentForm fieldset { background:#faf4e9; padding:12px 16px; }
+#assessmentForm fieldset:not([hidden]) { animation:cardIn .22s ease; }
+#assessmentForm .reading-controls { margin:12px 0 0; }
+#assessmentForm .reading-meta { margin-top:8px; }
+@media (max-width:760px) {
+    #assessmentView { grid-template-columns:145px minmax(0,1fr); }
+    #assessmentView .chapter-rail { padding:16px 10px; gap:12px; }
+}
+@media (max-width:460px) {
+    #assessmentView { grid-template-columns:112px minmax(0,1fr); }
+    #assessmentView .assessment-content { padding:16px 8px; }
+    #assessmentForm { padding:10px; }
+    #assessmentForm fieldset { padding:8px; }
+    #assessmentForm .reading-controls { flex-wrap:wrap; }
+}
+@media (prefers-reduced-motion:reduce) { #assessmentForm fieldset:not([hidden]) { animation:none; } }
+#assessmentForm legend { font:700 1.05rem/1.4 Georgia,serif; color:#59432e; padding:0 5px; }
+#assessmentForm label { align-items:center; border-radius:6px; padding:7px 9px; }
+#assessmentForm label:has(input:checked), #assessmentForm fieldset:not(:disabled) label:hover { background:#f1e6d6; }
+#assessmentForm input { flex:none; accent-color:#846344; }
+#assessmentForm label.is-correct { background:#e6efe3; color:#31553a; }
+#assessmentForm label.is-incorrect { background:#f3e3dc; color:#723f33; }
+#assessmentForm fieldset:disabled label { cursor:default; }
+#assessmentForm .answer-review { color:#59432e; font-weight:700; }
+#assessmentResult { margin-bottom:22px; padding:16px; border-left:4px solid #a18260; border-radius:8px; background:#f1e6d6; }
+#assessmentResult p { margin:0; color:#59432e; font-weight:700; }
+#assessmentResult .course-actions { margin:12px 0 0; }
+</style>
+</head>
+
+<body>
+<p id="portalError" class="portal-error" role="alert"></p>
+
+<!-- ========================================
+     LOGIN AND REGISTRATION
+======================================== -->
+
+<section id="authView" class="portal">
+    <div class="book-bg-rings" aria-hidden="true">
+        <span class="book-bg-ring is-large" style="--x:18%;--y:50%;--size:clamp(250px,22vw,430px);--time:22s"></span>
+        <span class="book-bg-ring is-large" style="--x:79%;--y:84%;--size:clamp(240px,20vw,400px);--time:24s;--delay:-12s"></span>
+        <span class="book-bg-ring" style="--x:8.6%;--y:20%;--size:clamp(85px,11vw,215px);--delay:-7s"></span>
+        <span class="book-bg-ring" style="--x:10.6%;--y:55%;--size:clamp(55px,7vw,140px);--delay:-4s"></span>
+        <span class="book-bg-ring" style="--x:12%;--y:79%;--size:clamp(65px,8vw,155px);--delay:-10s"></span>
+        <span class="book-bg-ring" style="--x:92%;--y:20%;--size:clamp(55px,6vw,120px);--delay:-6s"></span>
+        <span class="book-bg-ring" style="--x:87%;--y:60%;--size:clamp(75px,9.5vw,185px);--delay:-13s"></span>
+        <span class="book-bg-ring" style="--x:97%;--y:81%;--size:clamp(95px,12.2vw,235px);--delay:-9s"></span>
+        <span class="book-bg-ring" style="--x:73%;--y:92%;--size:clamp(50px,5vw,95px);--delay:-15s"></span>
+    </div>
+    <div class="auth-book-shell">
+      <div class="auth-book-cover" aria-hidden="true">
+        <div class="auth-cover-frame">
+          <span class="auth-cover-icon">✦</span>
+          <span class="auth-cover-kicker">YOUR LEARNING JOURNAL</span>
+          <strong>JavaScript<br>Learning<br>Platform</strong>
+          <span class="auth-cover-divider"></span>
+          <span class="auth-cover-footer">A new chapter begins here</span>
+        </div>
+      </div>
+      <div class="auth-card">
+        <div class="auth-page-kicker">WELCOME TO YOUR JOURNEY</div>
+        <h1>🎓 JavaScript Learning Platform</h1>
+
+        <form id="authForm" data-mode="signin">
+            <div id="nameRow" hidden>
+                <label>
+                    Full name
+                    <input
+                        name="name"
+                        disabled
+                        autocomplete="name"
+                        placeholder="Your name"
+                    >
+                </label>
+            </div>
+
+            <label>
+                Email
+                <input
+                    type="email"
+                    name="email"
+                    required
+                    autocomplete="email"
+                >
+            </label>
+
+            <label>
+                Password
+                <input
+                    type="password"
+                    name="password"
+                    required
+                    minlength="8"
+                    autocomplete="current-password"
+                >
+            </label>
+
+            <button
+                class="primary"
+                id="authSubmit"
+                type="submit"
+            >
+                Sign in
+            </button>
+        </form>
+
+        <p class="error" id="authError"></p>
+
+        <button class="secondary" id="authToggle" type="button" aria-controls="nameRow">
+            Need an account? Register
+        </button>
+    </div>
+  </div>
+</section>
+
+
+<!-- ========================================
+     STUDENT DASHBOARD
+======================================== -->
+
+<section id="dashboardView" class="portal" hidden>
+    <div class="portal-inner">
+
+        <aside class="portal-bar dashboard-header dashboard-sidebar" aria-label="Your account">
+            <div class="dashboard-identity">
+                <span class="header-star" aria-hidden="true">✦</span>
+                <span class="sidebar-kicker">My learning journal</span>
+                <h1 id="dashboardWelcome">Your learning journal</h1>
+                <p class="sidebar-caption">Every page is progress.</p>
+                <p id="greeting" hidden></p>
+            </div>
+
+            <div class="account-actions">
+            <button class="profile-edit secondary" id="editProfile" type="button" aria-haspopup="dialog"><span>Edit profile</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m15 5 4 4M4 20l4-1 12-12a2.8 2.8 0 0 0-4-4L4 15v5Z"/></svg></button>
+            <button class="secondary logout" type="button" aria-label="Sign out" title="Sign out">
+                <span>Sign Out</span>
+                <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 5H5v14h4M14 8l4 4-4 4M9 12h9"/></svg>
+            </button>
+            </div>
+        </aside>
+
+        <div class="chapter-grid">
+
+            <!-- CHAPTER 1 CARD -->
+            <div class="chapter-card">
+                <h2>📘 Chapter 1: JavaScript Basics</h2>
+
+                <p>
+                    9 original lessons with your familiar sidebar,
+                    explanations, code and real JavaScript outputs.
+                </p>
+
+                <div class="progress-track">
+                    <div
+                        class="progress-fill"
+                        id="basicBar"
+                    ></div>
+                </div>
+
+                <p id="basicProgress"></p>
+
+                <button class="primary" data-open="1">
+                    Open Chapter 1
+                </button>
+                <div class="chapter-assessments" data-chapter-assessments="1" role="group" aria-label="Chapter 1 assessments"></div>
+            </div>
+
+            <!-- CHAPTER 2 CARD -->
+            <div class="chapter-card">
+                <h2>🧩 Chapter 2: Factory Patterns</h2>
+
+                <p>
+                    20 factory patterns, each with a definition,
+                    real-world analogy, code and executable output.
+                </p>
+
+                <div class="progress-track">
+                    <div
+                        class="progress-fill"
+                        id="factoryBar"
+                    ></div>
+                </div>
+
+                <p id="factoryProgress"></p>
+
+                <button class="primary" data-open="2">
+                    Open Chapter 2
+                </button>
+                <div class="chapter-assessments" data-chapter-assessments="2" role="group" aria-label="Chapter 2 assessments"></div>
+            </div>
+
+            <div class="chapter-card">
+                <h2>♟️ Chapter 3: Singleton and Strategy</h2>
+                <p>Explore shared instances and interchangeable algorithms.</p>
+                <div class="progress-track"><div class="progress-fill" id="patternsBar"></div></div>
+                <p id="patternsProgress"></p>
+                <button class="primary" type="button" data-open="3">Open Chapter 3</button>
+                <div class="chapter-assessments" data-chapter-assessments="3" role="group" aria-label="Chapter 3 assessments"></div>
+            </div>
+
+        </div>
+    </div>
+</section>
+
+
+<!-- ========================================
+     CHAPTER 1: JAVASCRIPT BASICS
+======================================== -->
+
+<section id="chapterOne" hidden>
+
+    <!-- CHAPTER TOOLBAR -->
+    <div class="chapter-toolbar">
+
+        <button class="secondary back-dashboard">
+            ← Back to Dashboard
+        </button>
+
+        <strong>
+            Chapter 1 · JavaScript Basics
+        </strong>
+
+        <span
+            id="basicLessonStatus"
+            class="muted"
+        ></span>
+
+        <button class="secondary logout">
+            Sign out
+        </button>
+
+    </div>
+
+
+    <!-- CHAPTER HEADER -->
+    <header id="top">
+
+        <div class="badge">
+            SCHOOL COURSE • BEGINNER LEVEL
+        </div>
+
+        <h1>JavaScript Basics</h1>
+
+        <p>
+            Learn JavaScript using definitions,
+            real-world analogies, executable code examples,
+            and actual outputs generated by JavaScript.
+        </p>
+
+    </header>
+
+
+    <!-- ========================================
+         CHAPTER 1 LAYOUT
+    ======================================== -->
+
+    <div class="layout">
+
+        <!-- SIDEBAR -->
+        <aside>
+
+            <h2>Course Topics</h2>
+
+            <button
+                class="tab-button active"
+                data-topic="variables"
+            >
+                1. Variables
+            </button>
+
+            <button
+                class="tab-button"
+                data-topic="datatypes"
+            >
+                2. Variable Types / Datatypes
+            </button>
+
+            <button
+                class="tab-button"
+                data-topic="objects"
+            >
+                3. Objects
+            </button>
+
+            <button
+                class="tab-button"
+                data-topic="object-types"
+            >
+                4. Types of Objects
+            </button>
+
+            <button
+                class="tab-button"
+                data-topic="arrays"
+            >
+                5. Arrays
+            </button>
+
+            <button
+                class="tab-button"
+                data-topic="array-types"
+            >
+                6. Types of Arrays
+            </button>
+
+            <button
+                class="tab-button"
+                data-topic="functions"
+            >
+                7. Functions, Parameters &amp; Arguments
+            </button>
+
+            <button
+                class="tab-button"
+                data-topic="function-types"
+            >
+                8. Types of Functions
+            </button>
+
+        </aside>
+
+
+        <!-- ========================================
+             MAIN LESSON CONTENT
+        ======================================== -->
+
+        <main>
+
+            <!-- ========================================
+                 COURSE INTRODUCTION
+            ======================================== -->
+
+            <section class="lesson active" id="home">
+
+                <div class="card hero-card">
+
+                    <h2>
+                        Welcome to the JavaScript Basic Course 👋
+                    </h2>
+
+                    <p>
+                        This website teaches JavaScript while also
+                        using JavaScript to execute the examples
+                        being discussed.
+                    </p>
+
+                    <h3>Course Objectives</h3>
+
+                    <ul>
+                        <li>
+                            Explain what JavaScript is.
+                        </li>
+
+                        <li>
+                            Understand variables and variable
+                            declarations.
+                        </li>
+
+                        <li>
+                            Identify common JavaScript datatypes.
+                        </li>
+
+                        <li>
+                            Understand objects and common
+                            object types.
+                        </li>
+
+                        <li>
+                            Understand arrays and different
+                            array structures.
+                        </li>
+
+                        <li>
+                            Understand functions, parameters,
+                            and arguments.
+                        </li>
+
+                        <li>
+                            Recognize different forms of
+                            JavaScript functions.
+                        </li>
+                    </ul>
+
+                </div>
+
+                <div class="card">
+
+                    <h2>How the Website Works</h2>
+
+                    <div class="notice">
+
+                        <strong>index.html</strong>
+                        explains the JavaScript concepts.
+
+                        <br><br>
+
+                        <strong>script.js</strong>
+                        actually creates and executes
+                        similar examples.
+
+                        <br><br>
+
+                        The green output boxes are filled
+                        by JavaScript, instead of containing
+                        manually written answers.
+
+                    </div>
+
+                </div>
+
+            </section>
+
+
+            <!-- ========================================
+                 LESSON 1: WHAT IS JAVASCRIPT?
+            ======================================== -->
+
+            <section class="lesson" id="what-is-js">
+
+                <div class="card">
+
+                    <h2>What is JavaScript?</h2>
+
+                    <div class="definition">
+                        <strong>Definition:</strong>
+
+                        JavaScript is a programming language
+                        commonly used to add behavior, logic,
+                        and interactivity to websites.
+                    </div>
+
+                    <div class="analogy">
+                        <strong>Real-world analogy:</strong>
+
+                        Imagine a school building.
+
+                        HTML is the structure of the school.
+
+                        CSS controls how the school looks.
+
+                        JavaScript controls what happens,
+                        such as ringing the bell,
+                        opening doors, or turning lights on.
+                    </div>
+
+                    <h3>Code Example</h3>
+
+                    <pre><code>const message = "Hello, JavaScript!";
+
+console.log(message);</code></pre>
+
+                    <div
+                        class="output"
+                        id="out-js"
+                    ></div>
+
+                    <h3>Common Uses of JavaScript</h3>
+
+                    <ul>
+                        <li>Interactive websites</li>
+                        <li>Web applications</li>
+                        <li>Games</li>
+                        <li>Animations</li>
+                        <li>Calculations</li>
+                        <li>Changing webpage content</li>
+                        <li>Server-side applications</li>
+                    </ul>
+
+                </div>
+
+            </section>
+
+
+            <!-- ========================================
+                 LESSON 2: VARIABLES
+            ======================================== -->
+
+            <section class="lesson" id="variables">
+
+                <div class="card">
+
+                    <h2>1. Variables</h2>
+
+                    <div class="definition">
+                        <strong>Definition:</strong>
+
+                        A variable is a named storage location
+                        used to keep a value so that the program
+                        can use it later.
+                    </div>
+
+                    <div class="analogy">
+                        <strong>Real-world analogy:</strong>
+
+                        A variable is like a labeled school locker.
+
+                        The locker label represents the variable
+                        name, while the item inside represents
+                        its value.
+                    </div>
+
+                    <div class="grid">
+
+                        <!-- LET -->
+                        <div class="mini-card">
+
+                            <h3>let</h3>
+
+                            <div class="definition">
+                                <strong>Definition:</strong>
+
+                                <code>let</code> declares a variable
+                                whose value can be changed later.
+                            </div>
+
+                            <div class="analogy">
+                                <strong>Real-world analogy:</strong>
+
+                                A whiteboard can display one
+                                student's name today and a
+                                different student's name tomorrow.
+
+                                Its content can change.
+                            </div>
+
+                            <pre><code>let studentName = "Mia";
+
+studentName = "Liam";
+
+console.log(studentName);</code></pre>
+
+                            <div
+                                class="output"
+                                id="out-let"
+                            ></div>
+
+                        </div>
+
+
+                        <!-- CONST -->
+                        <div class="mini-card">
+
+                            <h3>const</h3>
+
+                            <div class="definition">
+                                <strong>Definition:</strong>
+
+                                <code>const</code> declares a
+                                variable that cannot be
+                                reassigned to another value.
+                            </div>
+
+                            <div class="analogy">
+                                <strong>Real-world analogy:</strong>
+
+                                A school's official name normally
+                                stays the same, so it can be
+                                treated as a fixed value.
+                            </div>
+
+                            <pre><code>const schoolName =
+    "Bright Future School";
+
+console.log(schoolName);</code></pre>
+
+                            <div
+                                class="output"
+                                id="out-const"
+                            ></div>
+
+                        </div>
+
+
+                        <!-- VAR -->
+                        <div class="mini-card">
+
+                            <h3>var</h3>
+
+                            <div class="definition">
+                                <strong>Definition:</strong>
+
+                                <code>var</code> is the older
+                                JavaScript keyword for
+                                declaring variables.
+                            </div>
+
+                            <div class="analogy">
+                                <strong>Real-world analogy:</strong>
+
+                                <code>var</code> is like an older
+                                version of a school record system
+                                that still works, but newer
+                                methods are usually preferred.
+                            </div>
+
+                            <pre><code>var classroom = "Room 204";
+
+classroom = "Room 205";
+
+console.log(classroom);</code></pre>
+
+                            <div
+                                class="output"
+                                id="out-var"
+                            ></div>
+
+                        </div>
+
+                    </div>
+
+                </div>
+
+            </section>
+
+
+            <!-- ========================================
+                 LESSON 3: VARIABLE TYPES / DATATYPES
+            ======================================== -->
+
+            <section class="lesson" id="datatypes">
+
+                <div class="card">
+
+                    <h2>2. Variable Types / Datatypes</h2>
+
+                    <p class="section-intro">
+                        A datatype describes the kind of value
+                        being stored in JavaScript.
+                    </p>
+                    <div class="definition overview-detail">
+                        <strong>Definition:</strong> A data type describes what a value represents and which operations make sense for it. Text uses strings, quantities use numbers, and true-or-false answers use booleans. JavaScript values have types; a variable declared with <code>let</code> can later hold a value of a different type.
+                    </div>
+                    <div class="analogy overview-detail">
+                        <strong>Real-world analogy:</strong> Think of a student record. A name is text, an age is a number, and an attendance checkbox is either checked or unchecked. Each field holds a different kind of information, so you handle each differently.
+                    </div>
+                    <div class="datatype-example overview-detail">
+                        <h3>One student, three types of values</h3>
+                        <dl><div><dt>String</dt><dd><code>"Ana"</code> — the student's name</dd></div><div><dt>Number</dt><dd><code>16</code> — the student's age</dd></div><div><dt>Boolean</dt><dd><code>true</code> — the student is present</dd></div></dl>
+                        <p>Use <code>typeof</code> to inspect these types: <code>typeof "Ana"</code> returns <code>"string"</code>.</p>
+                    </div>
+
+                    <div class="grid">
+
+                        <!-- STRING -->
+                        <div class="mini-card">
+
+                            <h3>String</h3>
+
+                            <div class="definition">
+                                <strong>Definition:</strong>
+
+                                A String stores text or characters.
+                            </div>
+
+                            <div class="analogy">
+                                <strong>Real-world analogy:</strong>
+
+                                A student's name printed on an ID
+                                card is text, so it can be
+                                represented as a String.
+                            </div>
+
+                            <pre><code>const name = "Ana";
+
+typeof name;</code></pre>
+
+                            <div
+                                class="output"
+                                id="out-string"
+                            ></div>
+
+                        </div>
+
+
+                        <!-- NUMBER -->
+                        <div class="mini-card">
+
+                            <h3>Number</h3>
+
+                            <div class="definition">
+                                <strong>Definition:</strong>
+
+                                A Number stores numerical values,
+                                including whole numbers and decimals.
+                            </div>
+
+                            <div class="analogy">
+                                <strong>Real-world analogy:</strong>
+
+                                A student's test score such as 95
+                                can be stored as a Number.
+                            </div>
+
+                            <pre><code>const score = 95;
+
+typeof score;</code></pre>
+
+                            <div
+                                class="output"
+                                id="out-number"
+                            ></div>
+
+                        </div>
+
+
+                        <!-- BIGINT -->
+                        <div class="mini-card">
+
+                            <h3>BigInt</h3>
+
+                            <div class="definition">
+                                <strong>Definition:</strong>
+
+                                BigInt stores integers that may be
+                                too large to safely represent using
+                                the normal Number datatype.
+                            </div>
+
+                            <div class="analogy">
+                                <strong>Real-world analogy:</strong>
+
+                                Imagine counting an extremely large
+                                number of grains of sand. The number
+                                may be too large for ordinary counting,
+                                so BigInt provides extra capacity.
+                            </div>
+
+                            <pre><code>const hugeNumber =
+    9007199254740993n;
+
+typeof hugeNumber;</code></pre>
+
+                            <div
+                                class="output"
+                                id="out-bigint"
+                            ></div>
+
+                        </div>
+
+
+                        <!-- BOOLEAN -->
+                        <div class="mini-card">
+
+                            <h3>Boolean</h3>
+
+                            <div class="definition">
+                                <strong>Definition:</strong>
+
+                                A Boolean can only have the value
+                                <code>true</code> or
+                                <code>false</code>.
+                            </div>
+
+                            <div class="analogy">
+                                <strong>Real-world analogy:</strong>
+
+                                A student's attendance can be answered
+                                with a yes-or-no question:
+
+                                "Is the student present?"
+                            </div>
+
+                            <pre><code>const present = true;
+
+typeof present;</code></pre>
+
+                            <div
+                                class="output"
+                                id="out-boolean"
+                            ></div>
+
+                        </div>
+
+
+                        <!-- UNDEFINED -->
+                        <div class="mini-card">
+
+                            <h3>Undefined</h3>
+
+                            <div class="definition">
+                                <strong>Definition:</strong>
+
+                                Undefined means that a variable exists
+                                but has not been assigned a value.
+                            </div>
+
+                            <div class="analogy">
+                                <strong>Real-world analogy:</strong>
+
+                                Imagine a blank space on a class list
+                                where a student's locker number has
+                                not been assigned yet.
+                            </div>
+
+                            <pre><code>let lockerNumber;
+
+typeof lockerNumber;</code></pre>
+
+                            <div
+                                class="output"
+                                id="out-undefined"
+                            ></div>
+
+                        </div>
+
+
+                        <!-- NULL -->
+                        <div class="mini-card">
+
+                            <h3>Null</h3>
+
+                            <div class="definition">
+                                <strong>Definition:</strong>
+
+                                Null represents an intentionally empty
+                                or missing value.
+                            </div>
+
+                            <div class="analogy">
+                                <strong>Real-world analogy:</strong>
+
+                                A student may officially have no
+                                assigned parking space. Instead of
+                                leaving the record unknown, the
+                                system intentionally records that
+                                there is no value.
+                            </div>
+
+                            <pre><code>const parkingSpace = null;
+
+console.log(parkingSpace);</code></pre>
+
+                            <div
+                                class="output"
+                                id="out-null"
+                            ></div>
+
+                        </div>
+
+
+                        <!-- SYMBOL -->
+                        <div class="mini-card">
+
+                            <h3>Symbol</h3>
+
+                            <div class="definition">
+                                <strong>Definition:</strong>
+
+                                A Symbol is a unique primitive value
+                                often used as a unique identifier.
+                            </div>
+
+                            <div class="analogy">
+                                <strong>Real-world analogy:</strong>
+
+                                A Symbol is like a unique student ID
+                                that should not accidentally match
+                                another student's ID.
+                            </div>
+
+                            <pre><code>const id =
+    Symbol("studentId");
+
+typeof id;</code></pre>
+
+                            <div
+                                class="output"
+                                id="out-symbol"
+                            ></div>
+
+                        </div>
+
+
+                        <!-- ARRAY -->
+                        <div class="mini-card">
+
+                            <h3>Array</h3>
+
+                            <div class="definition">
+                                <strong>Definition:</strong>
+
+                                An Array is an ordered collection
+                                containing multiple values.
+                            </div>
+
+                            <div class="analogy">
+                                <strong>Real-world analogy:</strong>
+
+                                A student's subject list contains
+                                several subjects arranged in an
+                                ordered list.
+                            </div>
+
+                            <pre><code>const subjects =
+    ["Math", "Science"];
+
+Array.isArray(subjects);</code></pre>
+
+                            <div
+                                class="output"
+                                id="out-array"
+                            ></div>
+
+                        </div>
+
+
+                        <!-- OBJECT -->
+                        <div class="mini-card">
+
+                            <h3>Object</h3>
+
+                            <div class="definition">
+                                <strong>Definition:</strong>
+
+                                An Object stores related information
+                                using properties and values.
+                            </div>
+
+                            <div class="analogy">
+                                <strong>Real-world analogy:</strong>
+
+                                A student record can contain a name,
+                                age, grade, and section inside
+                                one record.
+                            </div>
+
+                            <pre><code>const student = {
+    name: "Kai"
+};
+
+typeof student;</code></pre>
+
+                            <div
+                                class="output"
+                                id="out-object"
+                            ></div>
+
+                        </div>
+
+                    </div>
+
+                </div>
+
+            </section>
+
+
+            <!-- ========================================
+                 LESSON 4: OBJECTS
+            ======================================== -->
+
+            <section class="lesson" id="objects">
+
+                <div class="card">
+
+                    <h2>3. Objects</h2>
+
+                    <div class="definition">
+                        <strong>Definition:</strong>
+
+                        An Object stores related data using
+                        property-and-value pairs. Objects can
+                        also contain functions called methods.
+                    </div>
+
+                    <div class="analogy">
+                        <strong>Real-world analogy:</strong>
+
+                        A student ID contains several pieces of
+                        information about one student, such as
+                        name, grade, and section.
+                    </div>
+
+                    <h3>Code Example</h3>
+
+                    <pre><code>const student = {
+    name: "Jordan",
+    grade: 8,
+    section: "Maple",
+
+    introduce() {
+        return "Hi, I am " + this.name;
+    }
+};
+
+student.introduce();</code></pre>
+
+                    <div
+                        class="output"
+                        id="out-object-example"
+                    ></div>
+
+                </div>
+
+            </section>
+
+
+            <!-- ========================================
+                 LESSON 5: TYPES OF OBJECTS
+            ======================================== -->
+
+            <section class="lesson" id="object-types">
+
+                <div class="card">
+
+                    <h2>4. Types of Objects</h2>
+
+                    <div class="grid">
+
+                        <!-- OBJECT LITERAL -->
+                        <div class="mini-card">
+
+                            <h3>Object Literal</h3>
+
+                            <div class="definition">
+                                <strong>Definition:</strong>
+
+                                An Object Literal is an object
+                                created directly using curly braces.
+                            </div>
+
+                            <div class="analogy">
+                                <strong>Real-world analogy:</strong>
+
+                                It is like creating a student
+                                information card and immediately
+                                writing all the student's
+                                information on it.
+                            </div>
+
+                            <pre><code>const book = {
+    title: "Math Basics",
+    pages: 120
+};
+
+book.title;</code></pre>
+
+                            <div
+                                class="output"
+                                id="out-obj-literal"
+                            ></div>
+
+                        </div>
+
+
+                        <!-- ARRAY -->
+                        <div class="mini-card">
+
+                            <h3>Array</h3>
+
+                            <div class="definition">
+                                <strong>Definition:</strong>
+
+                                An Array is a special object
+                                designed to store ordered collections.
+                            </div>
+
+                            <div class="analogy">
+                                <strong>Real-world analogy:</strong>
+
+                                It is like an attendance list where
+                                students appear in a specific order.
+                            </div>
+
+                            <pre><code>const colors =
+    ["red", "blue", "green"];
+
+colors[1];</code></pre>
+
+                            <div
+                                class="output"
+                                id="out-obj-array"
+                            ></div>
+
+                        </div>
+
+
+                        <!-- DATE -->
+                        <div class="mini-card">
+
+                            <h3>Date</h3>
+
+                            <div class="definition">
+                                <strong>Definition:</strong>
+
+                                The Date object represents dates
+                                and times.
+                            </div>
+
+                            <div class="analogy">
+                                <strong>Real-world analogy:</strong>
+
+                                A school calendar records important
+                                dates such as the first day of classes
+                                or examination dates.
+                            </div>
+
+                            <pre><code>const date =
+    new Date("2026-01-01");
+
+date.getFullYear();</code></pre>
+
+                            <div
+                                class="output"
+                                id="out-obj-date"
+                            ></div>
+
+                        </div>
+
+
+                        <!-- MATH -->
+                        <div class="mini-card">
+
+                            <h3>Math</h3>
+
+                            <div class="definition">
+                                <strong>Definition:</strong>
+
+                                Math is a built-in object containing
+                                mathematical methods and constants.
+                            </div>
+
+                            <div class="analogy">
+                                <strong>Real-world analogy:</strong>
+
+                                Math is like a calculator already
+                                built into JavaScript.
+                            </div>
+
+                            <pre><code>Math.max(10, 25, 7);</code></pre>
+
+                            <div
+                                class="output"
+                                id="out-obj-math"
+                            ></div>
+
+                        </div>
+
+
+                        <!-- STRING OBJECT -->
+                        <div class="mini-card">
+
+                            <h3>String Object</h3>
+
+                            <div class="definition">
+                                <strong>Definition:</strong>
+
+                                The String object provides methods
+                                for working with text.
+                            </div>
+
+                            <div class="analogy">
+                                <strong>Real-world analogy:</strong>
+
+                                It is like having editing tools that
+                                can change how a written student's
+                                name appears.
+                            </div>
+
+                            <pre><code>const word =
+    new String("hello");
+
+word.toUpperCase();</code></pre>
+
+                            <div
+                                class="output"
+                                id="out-obj-string"
+                            ></div>
+
+                        </div>
+
+
+                        <!-- NUMBER OBJECT -->
+                        <div class="mini-card">
+
+                            <h3>Number Object</h3>
+
+                            <div class="definition">
+                                <strong>Definition:</strong>
+
+                                The Number object provides
+                                functionality for working with
+                                numerical values.
+                            </div>
+
+                            <div class="analogy">
+                                <strong>Real-world analogy:</strong>
+
+                                It is like placing a student's score
+                                into a calculator that provides tools
+                                for handling the number.
+                            </div>
+
+                            <pre><code>const number =
+    new Number(42);
+
+number.valueOf();</code></pre>
+
+                            <div
+                                class="output"
+                                id="out-obj-number"
+                            ></div>
+
+                        </div>
+
+
+                        <!-- FUNCTION -->
+                        <div class="mini-card">
+
+                            <h3>Function</h3>
+
+                            <div class="definition">
+                                <strong>Definition:</strong>
+
+                                Functions are also objects in
+                                JavaScript and can be stored,
+                                passed, and executed.
+                            </div>
+
+                            <div class="analogy">
+                                <strong>Real-world analogy:</strong>
+
+                                A function is like a reusable school
+                                procedure, such as the steps followed
+                                when checking attendance.
+                            </div>
+
+                            <pre><code>function greet() {
+    return "Hello";
+}
+
+greet();</code></pre>
+
+                            <div
+                                class="output"
+                                id="out-obj-function"
+                            ></div>
+
+                        </div>
+
+
+                        <!-- REGEXP -->
+                        <div class="mini-card">
+
+                            <h3>RegExp</h3>
+
+                            <div class="definition">
+                                <strong>Definition:</strong>
+
+                                RegExp means Regular Expression.
+                                It is used to search for or match
+                                patterns in text.
+                            </div>
+
+                            <div class="analogy">
+                                <strong>Real-world analogy:</strong>
+
+                                It is like a teacher searching a
+                                class list for every name that follows
+                                a particular pattern.
+                            </div>
+
+                            <pre><code>const pattern =
+    /javascript/i;
+
+pattern.test(
+    "I like JavaScript"
+);</code></pre>
+
+                            <div
+                                class="output"
+                                id="out-obj-regexp"
+                            ></div>
+
+                        </div>
+
+                    </div>
+
+                </div>
+
+            </section>
+
+
+            <!-- ========================================
+                 LESSON 6: ARRAYS
+            ======================================== -->
+
+            <section class="lesson" id="arrays">
+
+                <div class="card">
+
+                    <h2>5. Arrays</h2>
+
+                    <div class="definition">
+                        <strong>Definition:</strong>
+
+                        An Array stores multiple values in an
+                        ordered collection. Each value has an
+                        index, beginning at index 0.
+                    </div>
+
+                    <div class="analogy">
+                        <strong>Real-world analogy:</strong>
+
+                        Imagine a row of lockers.
+
+                        The first locker is locker 0,
+                        the second is locker 1,
+                        and the third is locker 2.
+                    </div>
+
+                    <pre><code>const fruits = [
+    "Apple",
+    "Banana",
+    "Mango"
+];
+
+console.log(fruits[0]);
+console.log(fruits[2]);</code></pre>
+
+                    <div
+                        class="output"
+                        id="out-array-example"
+                    ></div>
+
+                    <h3>Array Methods</h3>
+
+                    <div class="definition">
+                        <strong>Definition:</strong>
+
+                        Array methods are built-in functions
+                        used to perform actions on arrays.
+                    </div>
+
+                    <div class="analogy">
+                        <strong>Real-world analogy:</strong>
+
+                        A class list can have a student added
+                        to the end or removed from the end.
+
+                        <code>push()</code> adds an item, while
+                        <code>pop()</code> removes the last item.
+                    </div>
+
+                    <pre><code>const subjects = [
+    "Math",
+    "Science",
+    "English"
+];
+
+subjects.push("Computer");
+
+subjects.pop();</code></pre>
+
+                    <div
+                        class="output"
+                        id="out-array-methods"
+                    ></div>
+
+                </div>
+
+            </section>
+
+
+            <!-- ========================================
+                 LESSON 7: TYPES OF ARRAYS
+            ======================================== -->
+
+            <section class="lesson" id="array-types">
+
+                <div class="card">
+
+                    <h2>6. Types of Arrays</h2>
+
+                    <div class="grid">
+
+                        <!-- NUMBER ARRAY -->
+                        <div class="mini-card">
+
+                            <h3>Number Array</h3>
+
+                            <div class="definition">
+                                <strong>Definition:</strong>
+
+                                A Number Array is an array
+                                containing numerical values.
+                            </div>
+
+                            <div class="analogy">
+                                <strong>Real-world analogy:</strong>
+
+                                A list containing student test
+                                scores such as 85, 90, and 78
+                                is a Number Array.
+                            </div>
+
+                            <pre><code>const scores =
+    [85, 90, 78];
+
+scores[1];</code></pre>
+
+                            <div
+                                class="output"
+                                id="out-arr-number"
+                            ></div>
+
+                        </div>
+
+
+                        <!-- STRING ARRAY -->
+                        <div class="mini-card">
+
+                            <h3>String Array</h3>
+
+                            <div class="definition">
+                                <strong>Definition:</strong>
+
+                                A String Array contains text values.
+                            </div>
+
+                            <div class="analogy">
+                                <strong>Real-world analogy:</strong>
+
+                                A class list containing student
+                                names is a String Array.
+                            </div>
+
+                            <pre><code>const names =
+    ["Ana", "Ben", "Cara"];
+
+names[2];</code></pre>
+
+                            <div
+                                class="output"
+                                id="out-arr-string"
+                            ></div>
+
+                        </div>
+
+
+                        <!-- MIXED-TYPE ARRAY -->
+                        <div class="mini-card">
+
+                            <h3>Mixed-Type Array</h3>
+
+                            <div class="definition">
+                                <strong>Definition:</strong>
+
+                                A Mixed-Type Array contains values
+                                of different datatypes.
+                            </div>
+
+                            <div class="analogy">
+                                <strong>Real-world analogy:</strong>
+
+                                One short student record might
+                                contain a name, age, and
+                                attendance status:
+
+                                text, number, and Boolean.
+                            </div>
+
+                            <pre><code>const data =
+    ["Mia", 14, true];
+
+console.log(data);</code></pre>
+
+                            <div
+                                class="output"
+                                id="out-arr-mixed"
+                            ></div>
+
+                        </div>
+
+
+                        <!-- NESTED ARRAY -->
+                        <div class="mini-card">
+
+                            <h3>Nested / 2D Array</h3>
+
+                            <div class="definition">
+                                <strong>Definition:</strong>
+
+                                A Nested Array contains one
+                                or more arrays inside another array.
+                            </div>
+
+                            <div class="analogy">
+                                <strong>Real-world analogy:</strong>
+
+                                A classroom seating chart can
+                                contain several rows, with each
+                                row represented by its own
+                                smaller array.
+                            </div>
+
+                            <pre><code>const seats = [
+    ["A1", "A2"],
+    ["B1", "B2"]
+];
+
+seats[1][0];</code></pre>
+
+                            <div
+                                class="output"
+                                id="out-arr-nested"
+                            ></div>
+
+                        </div>
+
+
+                        <!-- ARRAY OF OBJECTS -->
+                        <div class="mini-card">
+
+                            <h3>Array of Objects</h3>
+
+                            <div class="definition">
+                                <strong>Definition:</strong>
+
+                                An Array of Objects stores
+                                multiple objects inside an array.
+                            </div>
+
+                            <div class="analogy">
+                                <strong>Real-world analogy:</strong>
+
+                                A school database may have a
+                                list of students, with each student
+                                represented by their own record.
+                            </div>
+
+                            <pre><code>const students = [
+    {
+        name: "Lia",
+        grade: 8
+    },
+    {
+        name: "Noah",
+        grade: 9
+    }
+];
+
+students[1].name;</code></pre>
+
+                            <div
+                                class="output"
+                                id="out-arr-objects"
+                            ></div>
+
+                        </div>
+
+                    </div>
+
+                </div>
+
+            </section>
+
+
+            <!-- ========================================
+                 LESSON 8: FUNCTIONS,
+                 PARAMETERS AND ARGUMENTS
+            ======================================== -->
+
+            <section class="lesson" id="functions">
+
+                <div class="card">
+
+                    <h2>
+                        8. Functions, Parameters &amp; Arguments
+                    </h2>
+
+                    <div class="definition">
+                        <strong>Definition:</strong>
+
+                        A function is a reusable block of code
+                        created to perform a particular task.
+                    </div>
+
+                    <div class="analogy">
+                        <strong>Real-world analogy:</strong>
+
+                        A function is like a recipe.
+
+                        Once the recipe has been written,
+                        it can be used repeatedly without
+                        rewriting every step.
+                    </div>
+
+                    <!-- PARAMETER -->
+                    <h3>Parameter</h3>
+
+                    <div class="definition">
+                        <strong>Definition:</strong>
+
+                        A parameter is a variable written inside
+                        the function definition. It represents
+                        information the function expects to receive.
+                    </div>
+
+                    <div class="analogy">
+                        <strong>Real-world analogy:</strong>
+
+                        A school form might contain a blank
+                        labeled "Student Name."
+
+                        The blank label is like the parameter
+                        because it describes what information
+                        should be supplied.
+                    </div>
+
+                    <pre><code>function greet(name) {
+    return "Hello, " + name;
+}</code></pre>
+
+
+                    <!-- ARGUMENT -->
+                    <h3>Argument</h3>
+
+                    <div class="definition">
+                        <strong>Definition:</strong>
+
+                        An argument is the actual value
+                        supplied when a function is called.
+                    </div>
+
+                    <div class="analogy">
+                        <strong>Real-world analogy:</strong>
+
+                        If the form asks for "Student Name,"
+                        writing "Mia" in the blank is like
+                        supplying the argument.
+                    </div>
+
+                    <pre><code>greet("Mia");</code></pre>
+
+                    <div
+                        class="output"
+                        id="out-parameter"
+                    ></div>
+
+
+                    <!-- SINGLE PARAMETER -->
+                    <h3>Single Parameter Function</h3>
+
+                    <div class="definition">
+                        <strong>Definition:</strong>
+
+                        A single-parameter function expects
+                        one input value.
+                    </div>
+
+                    <div class="analogy">
+                        <strong>Real-world analogy:</strong>
+
+                        A machine that only needs one number
+                        before calculating its square uses
+                        one input.
+                    </div>
+
+                    <pre><code>function square(number) {
+    return number * number;
+}
+
+square(5);</code></pre>
+
+                    <div
+                        class="output"
+                        id="out-single-param"
+                    ></div>
+
+
+                    <!-- MULTIPLE PARAMETERS -->
+                    <h3>Multiple Parameters</h3>
+
+                    <div class="definition">
+                        <strong>Definition:</strong>
+
+                        A function can contain multiple parameters
+                        when it needs several pieces of information.
+                    </div>
+
+                    <div class="analogy">
+                        <strong>Real-world analogy:</strong>
+
+                        Calculating a student's total score
+                        might require scores from three
+                        separate activities.
+                    </div>
+
+                    <pre><code>function add(a, b, c) {
+    return a + b + c;
+}
+
+add(2, 3, 4);</code></pre>
+
+                    <div
+                        class="output"
+                        id="out-multi-param"
+                    ></div>
+
+
+                    <!-- REST PARAMETER -->
+                    <h3>Rest Parameter</h3>
+
+                    <div class="definition">
+                        <strong>Definition:</strong>
+
+                        A rest parameter uses <code>...</code>
+                        to allow a function to receive any
+                        number of arguments as an array.
+                    </div>
+
+                    <div class="analogy">
+                        <strong>Real-world analogy:</strong>
+
+                        A teacher may want to total any number
+                        of quiz scores, whether there are three,
+                        four, or ten quizzes.
+                    </div>
+
+                    <pre><code>function total(...numbers) {
+    return numbers.reduce(
+        (sum, number) =>
+            sum + number,
+        0
+    );
+}
+
+total(10, 20, 30, 40);</code></pre>
+
+                    <div
+                        class="output"
+                        id="out-rest"
+                    ></div>
+
+
+                    <!-- RETURN VALUE -->
+                    <h3>Return Value</h3>
+
+                    <div class="definition">
+                        <strong>Definition:</strong>
+
+                        <code>return</code> sends a result
+                        from a function back to the place
+                        where the function was called.
+                    </div>
+
+                    <div class="analogy">
+                        <strong>Real-world analogy:</strong>
+
+                        A calculator receives two numbers,
+                        processes them, and gives an answer back.
+                    </div>
+
+                    <pre><code>function multiply(a, b) {
+    return a * b;
+}
+
+multiply(6, 7);</code></pre>
+
+                    <div
+                        class="output"
+                        id="out-return"
+                    ></div>
+
+                </div>
+
+            </section>
+
+
+            <!-- ========================================
+                 LESSON 9: TYPES / FORMS OF FUNCTIONS
+            ======================================== -->
+
+            <section class="lesson" id="function-types">
+
+                <div class="card">
+
+                    <h2>8. Types / Forms of Functions</h2>
+
+                    <p class="section-intro">
+                        JavaScript functions can be created and used
+                        in several different forms. These are major
+                        forms and patterns commonly encountered
+                        in JavaScript.
+                    </p>
+
+                    <div class="grid">
+
+                        <!-- 1. FUNCTION DECLARATION -->
+                        <div class="mini-card">
+
+                            <h3>1. Function Declaration</h3>
+
+                            <div class="definition">
+                                <strong>Definition:</strong>
+
+                                A Function Declaration creates a
+                                named function using the
+                                <code>function</code> keyword.
+                            </div>
+
+                            <div class="analogy">
+                                <strong>Real-world analogy:</strong>
+
+                                It is like giving a school procedure
+                                an official name so everyone can
+                                refer to it later.
+                            </div>
+
+                            <pre><code>function square(n) {
+    return n * n;
+}
+
+square(4);</code></pre>
+
+                            <div
+                                class="output"
+                                id="out-f-declaration"
+                            ></div>
+
+                        </div>
+
+
+                        <!-- 2. FUNCTION EXPRESSION -->
+                        <div class="mini-card">
+
+                            <h3>2. Function Expression</h3>
+
+                            <div class="definition">
+                                <strong>Definition:</strong>
+
+                                A Function Expression stores a
+                                function inside a variable.
+                            </div>
+
+                            <div class="analogy">
+                                <strong>Real-world analogy:</strong>
+
+                                It is like writing instructions on
+                                a card and storing that card in a
+                                labeled drawer.
+                            </div>
+
+                            <pre><code>const double =
+    function(n) {
+        return n * 2;
+    };
+
+double(6);</code></pre>
+
+                            <div
+                                class="output"
+                                id="out-f-expression"
+                            ></div>
+
+                        </div>
+
+
+                        <!-- 3. ARROW FUNCTION -->
+                        <div class="mini-card">
+
+                            <h3>3. Arrow Function</h3>
+
+                            <div class="definition">
+                                <strong>Definition:</strong>
+
+                                An Arrow Function provides a shorter
+                                syntax for writing many JavaScript
+                                functions.
+                            </div>
+
+                            <div class="analogy">
+                                <strong>Real-world analogy:</strong>
+
+                                It is like using a shortened formula
+                                instead of writing a longer set
+                                of instructions.
+                            </div>
+
+                            <pre><code>const triple =
+    n => n * 3;
+
+triple(5);</code></pre>
+
+                            <div
+                                class="output"
+                                id="out-f-arrow"
+                            ></div>
+
+                        </div>
+
+
+                        <!-- 4. ANONYMOUS FUNCTION -->
+                        <div class="mini-card">
+
+                            <h3>4. Anonymous Function</h3>
+
+                            <div class="definition">
+                                <strong>Definition:</strong>
+
+                                An Anonymous Function is a function
+                                that does not have its own name.
+                            </div>
+
+                            <div class="analogy">
+                                <strong>Real-world analogy:</strong>
+
+                                It is like giving someone a short
+                                instruction that only needs to be
+                                used in one place, so it does not
+                                need an official title.
+                            </div>
+
+                            <pre><code>const result =
+    [1, 2, 3].map(
+        function(n) {
+            return n + 10;
+        }
+    );
+
+console.log(result);</code></pre>
+
+                            <div
+                                class="output"
+                                id="out-f-anonymous"
+                            ></div>
+
+                        </div>
+
+
+                        <!-- 5. CALLBACK FUNCTION -->
+                        <div class="mini-card">
+
+                            <h3>5. Callback Function</h3>
+
+                            <div class="definition">
+                                <strong>Definition:</strong>
+
+                                A Callback Function is a function
+                                passed to another function so that
+                                the other function can execute it.
+                            </div>
+
+                            <div class="analogy">
+                                <strong>Real-world analogy:</strong>
+
+                                A teacher might say,
+                                "After you finish answering,
+                                hand your paper to me."
+
+                                The extra action happens as part
+                                of another process.
+                            </div>
+
+                            <pre><code>[2, 4, 6].forEach(
+    function(number) {
+        console.log(number);
+    }
+);</code></pre>
+
+                            <div
+                                class="output"
+                                id="out-f-callback"
+                            ></div>
+
+                        </div>
+
+
+                        <!-- 6. HIGHER-ORDER FUNCTION -->
+                        <div class="mini-card">
+
+                            <h3>6. Higher-Order Function</h3>
+
+                            <div class="definition">
+                                <strong>Definition:</strong>
+
+                                A Higher-Order Function receives
+                                another function as an argument
+                                or returns another function.
+                            </div>
+
+                            <div class="analogy">
+                                <strong>Real-world analogy:</strong>
+
+                                It is like a teacher assigning a
+                                task to another person and deciding
+                                when that person's task should
+                                be performed.
+                            </div>
+
+                            <pre><code>function apply(fn, value) {
+    return fn(value);
+}
+
+apply(
+    n => n * 2,
+    8
+);</code></pre>
+
+                            <div
+                                class="output"
+                                id="out-f-higher"
+                            ></div>
+
+                        </div>
+
+
+                        <!-- 7. DEFAULT PARAMETER FUNCTION -->
+                        <div class="mini-card">
+
+                            <h3>7. Default Parameter Function</h3>
+
+                            <div class="definition">
+                                <strong>Definition:</strong>
+
+                                A Default Parameter provides a
+                                predefined value when no argument
+                                is supplied.
+                            </div>
+
+                            <div class="analogy">
+                                <strong>Real-world analogy:</strong>
+
+                                If a school form does not contain
+                                a preferred nickname, the system
+                                may automatically use "Student."
+                            </div>
+
+                            <pre><code>function welcome(
+    name = "Student"
+) {
+    return "Hello, " + name;
+}
+
+welcome();</code></pre>
+
+                            <div
+                                class="output"
+                                id="out-f-default"
+                            ></div>
+
+                        </div>
+
+
+                        <!-- 8. REST PARAMETER FUNCTION -->
+                        <div class="mini-card">
+
+                            <h3>8. Rest Parameter Function</h3>
+
+                            <div class="definition">
+                                <strong>Definition:</strong>
+
+                                A Rest Parameter Function can
+                                collect several supplied arguments
+                                into one array.
+                            </div>
+
+                            <div class="analogy">
+                                <strong>Real-world analogy:</strong>
+
+                                It is like a teacher collecting
+                                any number of scores into one
+                                folder before adding them together.
+                            </div>
+
+                            <pre><code>function sum(...numbers) {
+    return numbers.reduce(
+        (a, b) => a + b,
+        0
+    );
+}
+
+sum(1, 2, 3, 4);</code></pre>
+
+                            <div
+                                class="output"
+                                id="out-f-rest"
+                            ></div>
+
+                        </div>
+
+
+                        <!-- 9. IIFE -->
+                        <div class="mini-card">
+
+                            <h3>9. IIFE</h3>
+
+                            <div class="definition">
+                                <strong>Definition:</strong>
+
+                                IIFE means Immediately Invoked
+                                Function Expression. It executes
+                                immediately after it is created.
+                            </div>
+
+                            <div class="analogy">
+                                <strong>Real-world analogy:</strong>
+
+                                It is like pressing a school bell
+                                immediately after installing it,
+                                rather than waiting to use it later.
+                            </div>
+
+                            <pre><code>const message =
+    (function() {
+        return "I run immediately!";
+    })();
+
+console.log(message);</code></pre>
+
+                            <div
+                                class="output"
+                                id="out-f-iife"
+                            ></div>
+
+                        </div>
+
+
+                        <!-- 10. GENERATOR FUNCTION -->
+                        <div class="mini-card">
+
+                            <h3>10. Generator Function</h3>
+
+                            <div class="definition">
+                                <strong>Definition:</strong>
+
+                                A Generator Function can pause
+                                and later continue execution using
+                                <code>yield</code>.
+                            </div>
+
+                            <div class="analogy">
+                                <strong>Real-world analogy:</strong>
+
+                                It is like a teacher handing out
+                                one worksheet, pausing, and then
+                                handing out the next worksheet later.
+                            </div>
+
+                            <pre><code>function* count() {
+    yield 1;
+    yield 2;
+}
+
+[...count()];</code></pre>
+
+                            <div
+                                class="output"
+                                id="out-f-generator"
+                            ></div>
+
+                        </div>
+
+
+                        <!-- 11. ASYNC FUNCTION -->
+                        <div class="mini-card">
+
+                            <h3>11. Async Function</h3>
+
+                            <div class="definition">
+                                <strong>Definition:</strong>
+
+                                An Async Function is designed for
+                                asynchronous operations and always
+                                returns a Promise.
+                            </div>
+
+                            <div class="analogy">
+                                <strong>Real-world analogy:</strong>
+
+                                Ordering school supplies is
+                                asynchronous.
+
+                                The order is placed now, but
+                                the result arrives later.
+                            </div>
+
+                            <pre><code>async function getMessage() {
+    return "Async result";
+}
+
+getMessage();</code></pre>
+
+                            <div
+                                class="output"
+                                id="out-f-async"
+                            ></div>
+
+                        </div>
+
+
+                        <!-- 12. OBJECT METHOD -->
+                        <div class="mini-card">
+
+                            <h3>12. Object Method</h3>
+
+                            <div class="definition">
+                                <strong>Definition:</strong>
+
+                                An Object Method is a function
+                                stored as part of an object.
+                            </div>
+
+                            <div class="analogy">
+                                <strong>Real-world analogy:</strong>
+
+                                A calculator object may contain
+                                its own actions, such as addition
+                                and subtraction.
+                            </div>
+
+                            <pre><code>const calculator = {
+    add(a, b) {
+        return a + b;
+    }
+};
+
+calculator.add(3, 4);</code></pre>
+
+                            <div
+                                class="output"
+                                id="out-f-method"
+                            ></div>
+
+                        </div>
+
+
+                        <!-- 13. CONSTRUCTOR FUNCTION -->
+                        <div class="mini-card">
+
+                            <h3>13. Constructor Function</h3>
+
+                            <div class="definition">
+                                <strong>Definition:</strong>
+
+                                A Constructor Function is used
+                                with <code>new</code> to create
+                                multiple objects with a
+                                similar structure.
+                            </div>
+
+                            <div class="analogy">
+                                <strong>Real-world analogy:</strong>
+
+                                A blank student registration form
+                                acts as a template that can be used
+                                to create a record for many students.
+                            </div>
+
+                            <pre><code>function Student(name) {
+    this.name = name;
+}
+
+const learner =
+    new Student("Kai");
+
+learner.name;</code></pre>
+
+                            <div
+                                class="output"
+                                id="out-f-constructor"
+                            ></div>
+
+                        </div>
+
+
+                        <!-- 14. RECURSIVE FUNCTION -->
+                        <div class="mini-card">
+
+                            <h3>14. Recursive Function</h3>
+
+                            <div class="definition">
+                                <strong>Definition:</strong>
+
+                                A Recursive Function calls itself
+                                until a stopping condition
+                                is reached.
+                            </div>
+
+                            <div class="analogy">
+                                <strong>Real-world analogy:</strong>
+
+                                Imagine counting down school floors:
+
+                                from floor 5 you go to floor 4,
+                                then floor 3, until reaching
+                                the ground floor.
+                            </div>
+
+                            <pre><code>function factorial(n) {
+
+    if (n &lt;= 1) {
+        return 1;
+    }
+
+    return n *
+        factorial(n - 1);
+}
+
+factorial(5);</code></pre>
+
+                            <div
+                                class="output"
+                                id="out-f-recursive"
+                            ></div>
+
+                        </div>
+
+                    </div>
+
+                </div>
+
+            </section>
+
+
+            <!-- ========================================
+                 CHAPTER 1 COMPLETION BUTTONS
+                 OUTSIDE THE WHITE LESSON CARDS
+            ======================================== -->
+
+            <div class="lesson-completion-area">
+
+                <button
+                    class="complete-btn"
+                    id="completeBasic"
+                    type="button"
+                >
+                    Mark lesson complete
+                </button>
+
+                <button
+                    id="nextBasic"
+                    type="button"
+                    hidden
+                >
+                    Next Lesson →
+                </button>
+
+                <button
+                    id="nextChapterBasic"
+                    type="button"
+                    hidden
+                >
+                    Move to Next Chapter →
+                </button>
+
+                <button
+                    id="dashboardBasic"
+                    type="button"
+                    hidden
+                >
+                    ← Go Back to Dashboard
+                </button>
+
+            </div>
+
+        </main>
+
+    </div>
+
+
+    <!-- ========================================
+         CHAPTER 1 FOOTER
+    ======================================== -->
+
+    <footer>
+
+        <strong>
+            JavaScript Basic Course
+        </strong>
+
+        <br>
+
+        HTML &amp; CSS for presentation • JavaScript for execution
+
+        <br><br>
+
+        <a href="#top">
+            Back to Top ↑
+        </a>
+
+    </footer>
+
+</section>
+
+
+<!-- ========================================
+     CHAPTER 2: FACTORY PATTERNS
+======================================== -->
+
+<section id="chapterTwo" hidden>
+
+    <!-- CHAPTER TOOLBAR -->
+    <div class="chapter-toolbar">
+
+        <button class="secondary back-dashboard">
+            ← Back to Dashboard
+        </button>
+
+        <strong>
+            Chapter 2 · Factory Patterns
+        </strong>
+
+        <span
+            id="factoryLessonStatus"
+            class="muted"
+        ></span>
+
+        <button class="secondary logout">
+            Sign out
+        </button>
+
+    </div>
+
+
+    <!-- CHAPTER HEADER -->
+    <header>
+
+        <div class="badge">
+            CHAPTER 2 • FACTORY PATTERNS
+        </div>
+
+        <h1>JavaScript Factory Patterns</h1>
+
+        <p>
+            Learn 20 ways to create and configure objects
+            through definitions, real-world analogies,
+            executable code, and actual outputs.
+        </p>
+
+    </header>
+
+
+    <!-- ========================================
+         CHAPTER 2 LAYOUT
+    ======================================== -->
+
+    <!-- CHAPTER 2 INTRODUCTIONS: before the 20 existing factory pattern lessons -->
+    <section id="factoryIntroductions" class="factory-introductions" aria-label="Chapter 2 introductions">
+      <div class="factory-intro-card" data-intro-page="0">
+        <span class="reading-eyebrow">Chapter 2 · Course introduction</span>
+        <h2>Welcome to Factory Patterns</h2>
+        <div class="definition"><strong>Introduction:</strong>
+          <p>In this chapter, you will explore how JavaScript factory patterns help you create and organize objects. You will learn through definitions, everyday analogies, code examples, and their outputs.</p>
+          <p>After this introduction, you will discover what a factory pattern is, then continue through the 20 factory pattern lessons.</p>
+        </div>
+        <div class="analogy"><strong>Real-world analogy:</strong>
+          <p>Think of this chapter as visiting a workshop. Each lesson introduces a different way to build something useful, and each example shows what the finished result looks like.</p>
+        </div>
+      </div>
+      <div class="factory-intro-card" data-intro-page="1" hidden>
+        <span class="reading-eyebrow">Chapter 2 · What is a Factory Pattern?</span>
+        <h2>What Is a Factory Pattern?</h2>
+        <div class="definition"><strong>Definition:</strong>
+          <p>A factory pattern is a way of organizing code so a function creates and returns objects for you. Instead of writing the same object structure repeatedly, you call the factory and give it the values you need.</p>
+        </div>
+        <div class="analogy"><strong>Real-world analogy:</strong>
+          <p>Imagine a bakery that makes customized cakes. You choose the flavor and size, and the bakery follows a recipe to produce a cake. A factory function works similarly: you provide details, and it creates an object.</p>
+        </div>
+      </div>
+      <div class="factory-intro-card" data-intro-page="2" hidden>
+        <span class="reading-eyebrow">Chapter 2 · What is a Factory Pattern?</span>
+        <h2>Code Example &amp; Output</h2>
+        <h3>Code Example</h3>
+        <pre><code>function createStudent(name, level) {
+  return { name, level };
+}
+
+const student = createStudent("Mia", "Beginner");
+console.log(student);</code></pre>
+        <h3>Output</h3>
+        <div class="output"><code>{ name: "Mia", level: "Beginner" }</code></div>
+      </div>
+      <div class="reading-track" aria-label="Introduction progress"><div id="factoryIntroFill" class="reading-fill"></div></div>
+      <div class="reading-meta"><span id="factoryIntroCount">Card 1 of 3</span><span id="factoryIntroPercent">33%</span></div>
+      <div class="reading-controls">
+        <button id="factoryIntroPrev" class="previous-card" type="button" disabled>← Previous card</button>
+        <button id="factoryIntroNext" class="next-card" type="button">Next card →</button>
+      </div>
+    </section>
+
+    <div class="factory-shell">
+
+        <!-- FACTORY LESSON SIDEBAR -->
+        <nav class="factory-nav">
+
+            <h2>Factory Topics</h2>
+
+            <div id="factoryNav"></div>
+
+        </nav>
+
+
+        <!-- FACTORY LESSON CONTENT -->
+        <main class="factory-content">
+
+            <!-- WHITE LESSON CARD -->
+            <article class="card">
+
+                <h2 id="factoryTitle"></h2>
+
+                <div class="definition">
+                    <strong>Definition:</strong>
+
+                    <span id="factoryDefinition"></span>
+                </div>
+
+                <div class="analogy">
+                    <strong>Real-world analogy:</strong>
+
+                    <span id="factoryAnalogy"></span>
+                </div>
+
+                <h3>Code Example</h3>
+
+                <pre><code id="factoryCode"></code></pre>
+
+                <h3>Output (executed by JavaScript)</h3>
+
+                <div
+                    class="output"
+                    id="factoryOutput"
+                ></div>
+
+            </article>
+
+
+            <!-- ========================================
+                 CHAPTER 2 COMPLETION BUTTONS
+                 OUTSIDE THE WHITE LESSON CARD
+            ======================================== -->
+
+            <div class="lesson-completion-area">
+
+                <button
+                    class="complete-btn"
+                    id="completeFactory"
+                    type="button"
+                >
+                    Mark lesson complete
+                </button>
+
+                <button
+                    id="nextFactory"
+                    type="button"
+                    hidden
+                >
+                    Next Lesson →
+                </button>
+
+                <button
+                    id="dashboardFactory"
+                    type="button"
+                    hidden
+                >
+                    ← Go Back to Dashboard
+                </button>
+
+            </div>
+
+        </main>
+
+    </div>
+
+</section>
+
+
+<!-- ========================================
+     JAVASCRIPT FILES
+======================================== -->
+
+<dialog id="profileDialog" aria-labelledby="profileTitle">
+  <div class="profile-dialog-header"><h2 id="profileTitle">Your profile</h2><button type="button" id="closeProfile" aria-label="Close profile">×</button></div>
+  <form id="profileForm">
+    <label for="profilePicture">Profile picture</label>
+    <img id="avatarPreview" alt="Profile picture preview" hidden>
+    <div class="avatar-actions"><input id="profilePicture" type="file" accept="image/jpeg,image/png,image/webp"><button class="secondary" id="removePicture" type="button">Remove</button></div>
+    <p>Choose a JPG, PNG or WebP image (up to 5 MB).</p>
+    <label for="profileName">Full name</label>
+    <input id="profileName" name="name" autocomplete="name" required minlength="2" maxlength="100">
+    <button class="primary" type="submit">Save profile</button>
+    <p id="profileMessage" role="status"></p>
+  </form>
+  <form id="passwordForm">
+    <h3>Change password</h3>
+    <label for="currentPassword">Current password</label>
+    <input id="currentPassword" name="currentPassword" type="password" autocomplete="current-password" required>
+    <label for="newPassword">New password</label>
+    <input id="newPassword" name="newPassword" type="password" autocomplete="new-password" minlength="8" maxlength="128" required>
+    <label for="confirmPassword">Confirm new password</label>
+    <input id="confirmPassword" name="confirmPassword" type="password" autocomplete="new-password" minlength="8" maxlength="128" required>
+    <button class="primary" type="submit">Change password</button>
+    <p id="passwordMessage" role="status"></p>
+  </form>
+</dialog>
+<section id="chapterThree" hidden>
+    <aside class="chapter-rail" aria-label="Chapter navigation">
+        <button class="secondary back-dashboard" type="button">← Back to Dashboard</button>
+        <header>
+            <span class="badge">Chapter 3</span>
+            <h1 tabindex="-1">Singleton and Strategy</h1>
+            <p>Explore 20 Singleton forms and uses and 20 Strategy characteristics through definitions, real-world analogies, and JavaScript examples.</p>
+        </header>
+        <p class="muted" id="patternTopicStatus"></p>
+        <nav class="chapter-topics-box" aria-labelledby="patternTopicsHeading">
+            <h2 id="patternTopicsHeading">Chapter Topics</h2>
+            <div id="patternTopics"></div>
+        </nav>
+    </aside>
+    <div class="chapter-workspace">
+        <div class="book-reader">
+            <div class="reading-stage" id="patternLessons"></div>
+            <div class="reading-track" aria-hidden="true"><div class="reading-fill" id="patternCardBar"></div></div>
+            <p class="reading-meta" id="patternCardCount" aria-live="polite"></p>
+            <div class="reading-controls">
+                <button class="previous-card" id="patternPrev" type="button">← Previous card</button>
+                <button class="next-card" id="patternNext" type="button">Next card →</button>
+                <button id="patternAssessments" type="button" hidden>Chapter 3 Assessments →</button>
+            </div>
+            <p id="patternNotice" role="status"></p>
+        </div>
+    </div>
+</section>
+
+<section id="assessmentView" hidden>
+    <aside class="chapter-rail" aria-label="Chapter navigation">
+        <button class="secondary back-dashboard" type="button">Back to dashboard</button>
+        <header><h1 id="assessmentChapter"></h1></header>
+        <button class="secondary" id="returnToChapter" type="button">Back to lessons</button>
+        <nav aria-label="Chapter assessments">
+            <button class="secondary" type="button" data-assessment-mode="drill">Drill</button>
+            <button class="secondary" type="button" data-assessment-mode="quiz">Quiz</button>
+        </nav>
+        <div class="assessment-tracker">
+            <h2 id="assessmentProgressLabel">Assessment progress</h2>
+            <progress id="assessmentProgress" aria-labelledby="assessmentProgressLabel" value="0"></progress>
+            <p id="assessmentProgressCount" aria-live="polite"></p>
+            <p id="assessmentProgressCard"></p>
+        </div>
+    </aside>
+    <main class="assessment-content course-page">
+        <h1 id="assessmentTitle" tabindex="-1"></h1>
+        <form id="assessmentForm" class="card"></form>
+    </main>
+</section>
+
+<script src="password-visibility.js"></script>
+<script src="script.js"></script>
+<script src="auth-ui.js"></script>
+<script type="module" src="portal.js"></script>
+
+<script>
+
+/* ===== Book UI: presentation-only layer, existing lesson IDs and output nodes preserved ===== */
+(() => {
+  const $ = (q,root=document) => root.querySelector(q);
+  const $$ = (q,root=document) => [...root.querySelectorAll(q)];
+  const elem = (tag,cls,str) => { const n=document.createElement(tag); if(cls)n.className=cls; if(str!==undefined)n.textContent=str; return n; };
+  function setupDash(){
+    const dash=$('#dashboardView .portal-inner'); if(!dash)return;
+    const grid=$('.chapter-grid',dash); if(!grid)return;
+    const cover=elem('button','book-cover'); cover.type='button';cover.setAttribute('aria-label','Open JavaScript learning book');
+    cover.innerHTML='<span class="cover-ornament" aria-hidden="true">✦</span><span class="cover-caption">My learning journal</span><span class="cover-title">JavaScript<br>Learning Platform</span><span class="cover-caption">A journey through code</span><span class="cover-open">Open Book →</span>';
+    const bookDisplay=elem('div','book-display');bookDisplay.append(cover);
+    const spread=elem('div','book-spread');
+    const left=elem('section','book-page left'); left.innerHTML='<p class="book-page-label">My profile</p><h2>Student Profile</h2><div class="profile-avatar" id="bookProfileAvatar" aria-hidden="true">✦</div><div class="profile-line"><span class="profile-label">Name</span><strong id="bookProfileName">Student</strong></div><div class="profile-line"><span class="profile-label">Learning</span><strong>JavaScript</strong></div><div class="profile-line"><span class="profile-label">Progress</span><strong id="bookProfileProgress">Your learning journey</strong></div>';
+    const identity=$('.dashboard-sidebar .dashboard-identity');
+    const welcome=$('#dashboardWelcome'),profGreeting=$('#greeting');
+    welcome.hidden=true;
+    identity.replaceChildren(welcome,profGreeting,...left.childNodes);
+    const profQuote=elem('blockquote','profile-quote');
+    profQuote.append(elem('em','','Every page is a progress.'));
+    identity.append(profQuote);
+    left.classList.add('journal-message-page');
+    left.innerHTML='<span class="journal-message-star" aria-hidden="true">✦</span><p class="journal-message-lines"><em>One topic at a time.<br>One chapter closer.</em></p><p class="journal-message-hint">Choose a chapter bookmark to explore its topics and continue learning.</p><span class="journal-message-star" aria-hidden="true">✦</span>';
+    const right=elem('section','book-page right');
+    grid.hidden=true;
+    const chCards=$$('.chapter-card',grid);
+    chCards.forEach(card=>card.hidden=false);
+    const intro=elem('div','journal-message-content');intro.append(...left.childNodes);
+    const toc=elem('div','journal-contents');
+    toc.innerHTML='<p class="book-page-label">Your guide</p><h2>Table of contents</h2>';
+    const topSummaries=[['JavaScript introduction','Variables & data types','Objects & object types','Arrays & array types','Functions & function types'],['Factory fundamentals','Object creation patterns','Encapsulation & private state','Reusable behavior','Practical factory examples'],['Singleton implementations','Shared services','Strategy characteristics','Applications']];
+    chCards.forEach((card,i)=>{
+      const entry=elem('button','contents-entry');entry.type='button';
+      entry.append(elem('span','contents-number',String(i+1).padStart(2,'0')));
+      const body=elem('span','contents-entry-body');
+      body.append(elem('strong','', $('h2',card).textContent));
+      body.append(elem('span','contents-topics',topSummaries[i].join(' · ')));
+      entry.append(body,elem('span','contents-page',String(i+3)));
+      entry.addEventListener('click',()=>{selectSpread(i===2?2:1);chCards[i].querySelector('[data-open]').focus({preventScroll:true});});
+      toc.append(entry);
+    });
+    const bookmarks=elem('div','chapter-bookmarks');bookmarks.setAttribute('role','tablist');bookmarks.setAttribute('aria-label','Book spreads');bookmarks.setAttribute('aria-orientation','vertical');
+    const tabs=['Contents','Chapters 1–2','Chapter 3'].map((lbl,i)=>{
+      const tab=elem('button','chapter-bookmark',lbl);tab.type='button';tab.setAttribute('role','tab');tab.setAttribute('aria-selected','false');
+      tab.addEventListener('click',()=>selectSpread(i));
+      tab.addEventListener('keydown',evt=>{if(['ArrowUp','ArrowDown','Home','End'].includes(evt.key)){evt.preventDefault();const tgt=evt.key==='Home'?0:evt.key==='End'?tabs.length-1:(i+tabs.length+(evt.key==='ArrowDown'?1:-1))%tabs.length;selectSpread(tgt);tabs[tgt].focus();}});
+      bookmarks.append(tab);return tab;
+    });
+    const pageNav=elem('button','spread-navigation');pageNav.type='button';
+    pageNav.addEventListener('click',()=>selectSpread((selSpread+1)%tabs.length));
+    let selSpread=-1;
+    let pageTurn=null;
+    function selectSpread(idx){
+      if(idx===selSpread)return;
+      if(pageTurn){pageTurn.animation.cancel();pageTurn.sheet.remove();pageTurn=null;}
+      const prior=selSpread;
+      const animate=prior!==-1&&spread.classList.contains('is-open')&&!window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+      const oldRight=animate?right.cloneNode(true):null;
+      const oldLeft=animate?left.cloneNode(true):null;
+      // Move the live chapter cards, preserving their progress IDs and event handlers.
+      chCards.forEach(card=>card.remove());intro.remove();toc.remove();
+      left.replaceChildren();right.replaceChildren();
+      left.classList.toggle('journal-message-page',idx===0);
+      left.classList.toggle('chapter-spread-page',idx!==0);
+      right.classList.toggle('chapter-spread-page',idx!==0);
+      right.classList.toggle('more-lessons-page',idx===2);
+      if(idx===0){left.append(intro);right.append(toc);grid.append(...chCards);}
+      else if(idx===1){
+        left.append(elem('p','book-page-label','Chapter 01'),chCards[0]);
+        right.append(elem('p','book-page-label','Chapter 02'),chCards[1]);
+        grid.append(chCards[2]);
+      }else{
+        left.append(elem('p','book-page-label','Chapter 03'),chCards[2]);
+        right.append(elem('p','journal-message-lines','more lessons to come'));
+        grid.append(chCards[0],chCards[1]);
+      }
+      selSpread=idx;
+      tabs.forEach((tab,i)=>{tab.setAttribute('aria-selected',String(i===idx));tab.tabIndex=i===idx?0:-1;});
+      pageNav.textContent=['Chapters 1–2 →','Chapter 3 →','← Table of contents'][idx];
+      if(!animate)return;
+      const backwards=idx<prior;
+      const sheet=elem('div','book-turn-sheet');
+      const front=backwards?right.cloneNode(true):oldRight;
+      const back=backwards?oldLeft:left.cloneNode(true);
+      front.classList.add('turn-front');back.classList.add('turn-back');sheet.append(front,back);
+      sheet.querySelectorAll('[id]').forEach(node=>node.removeAttribute('id'));
+      sheet.setAttribute('aria-hidden','true');sheet.inert=true;spread.append(sheet);
+      const frames=backwards?[{transform:'rotateY(-180deg)'},{transform:'rotateY(0deg)'}]:[{transform:'rotateY(0deg)'},{transform:'rotateY(-180deg)'}];
+      const animation=sheet.animate(frames,{duration:850,easing:'cubic-bezier(.4,0,.2,1)',fill:'forwards'});
+      pageTurn={sheet,animation};animation.finished.then(()=>{sheet.remove();if(pageTurn?.animation===animation)pageTurn=null;}).catch(()=>{});
+    }
+    selectSpread(0);
+    const closeBook=elem('button','close-book','Close book');closeBook.type='button';closeBook.hidden=true;
+    let changingBook=false;
+    async function fadeBook(node,from,to){
+      if(window.matchMedia('(prefers-reduced-motion: reduce)').matches)return;
+      const animation=node.animate([{opacity:from},{opacity:to}],{duration:220,easing:'ease-in-out',fill:'both'});
+      try{await animation.finished;}catch{}finally{animation.cancel();}
+    }
+    closeBook.addEventListener('click',async()=>{
+      if(changingBook)return;changingBook=true;
+      try{
+        if(pageTurn){pageTurn.animation.cancel();pageTurn.sheet.remove();pageTurn=null;}
+        await fadeBook(spread,1,0);
+        spread.classList.remove('is-open');cover.hidden=false;bookDisplay.hidden=false;closeBook.hidden=true;cover.setAttribute('aria-expanded','false');
+        await fadeBook(bookDisplay,0,1);cover.focus();
+      }finally{changingBook=false;}
+    });
+    spread.id='dashboardBook';cover.setAttribute('aria-controls',spread.id);cover.setAttribute('aria-expanded','false');
+    const workspace=elem('main','dashboard-workspace');workspace.setAttribute('aria-label','Learning journal');
+    workspace.insertAdjacentHTML('beforeend', `<div class="book-bg-rings dashboard-rings" aria-hidden="true">
+      <span class="book-bg-ring is-large" style="--x:10%;--y:20%;--size:clamp(105px,13vw,205px);--delay:-7s"></span>
+      <span class="book-bg-ring" style="--x:13%;--y:82%;--size:clamp(78px,10vw,150px);--delay:-10s"></span>
+      <span class="book-bg-ring" style="--x:25%;--y:51%;--size:clamp(38px,5vw,78px);--delay:-3s"></span>
+      <span class="book-bg-ring" style="--x:91%;--y:20%;--size:clamp(58px,7.5vw,116px);--delay:-5s"></span>
+      <span class="book-bg-ring is-large" style="--x:97%;--y:84%;--size:clamp(115px,15vw,230px);--delay:-12s"></span>
+    </div>`);
+    spread.append(left,right,bookmarks,closeBook,pageNav,grid);workspace.append(bookDisplay,spread);dash.append(workspace);
+    const open=async()=>{
+      if(changingBook||spread.classList.contains('is-open'))return;changingBook=true;
+      try{
+        await fadeBook(bookDisplay,1,0);
+        bookDisplay.hidden=true;cover.hidden=true;spread.classList.add('is-open');closeBook.hidden=false;cover.setAttribute('aria-expanded','true');
+        await fadeBook(spread,0,1);closeBook.focus();
+      }finally{changingBook=false;}
+    };
+    cover.addEventListener('click',open);
+    // Keep the book open on returning to the dashboard during this session.
+    chCards.forEach(card=>card.querySelector('[data-open]').addEventListener('click',open));
+    const greeting=$('#greeting');
+    const upd=()=>{
+      const n=$('#bookProfileName');
+      if(n){
+        // Read the name directly so punctuation in names is preserved.
+        const candidate=greeting?.dataset.studentName||'';
+        const isInstruction=/^(?:choose|select|continue|start|your\s+learning)/i.test(candidate);
+        n.textContent=candidate&&!isInstruction?candidate:'Student';
+      }
+      const bas=$('#basicProgress')?.textContent?.trim()||'';
+      const fact=$('#factoryProgress')?.textContent?.trim()||'';
+      const patts=$('#patternsProgress')?.textContent?.trim()||'';
+      const p=$('#bookProfileProgress');if(p)p.textContent=[bas,fact,patts].filter(Boolean).join(' · ')||'Start your first chapter';
+    };
+    upd();const obs=new MutationObserver(upd);[greeting,$('#basicProgress'),$('#factoryProgress'),$('#patternsProgress')].filter(Boolean).forEach(n=>obs.observe(n,{childList:true,characterData:true,subtree:true}));
+  }
+  function makeCard(kind,title,nodes){
+    const card=elem('article','reading-card');
+    card.append(elem('span','reading-eyebrow',kind==='explain'?'Definition & Real-world analogy':'Code example & Output'));
+    if(title)card.append(elem('h2','',title));
+    nodes.forEach(n=>{
+      if(kind==='example'&&n.tagName==='PRE')card.append(elem('h3','','Code Example'));
+      if(kind==='example'&&n.classList.contains('output'))card.append(elem('h3','','Output'));
+      card.append(n);
+    });return card;
+  }
+  function splitGroup(src,title){
+    const nodes=[...src.children]; const explanation=[],ex=[],extras=[];
+    for(const n of nodes){
+      if(n.matches('h2,h3'))continue;
+      if(n.matches('.definition,.analogy'))explanation.push(n);
+      else if(n.matches('pre,.output'))ex.push(n);
+      else extras.push(n);
+    }
+    if(extras.length) explanation.unshift(...extras);
+    const cards=[];
+    if(explanation.length)cards.push(makeCard('explain',title,explanation));
+    if(ex.length)cards.push(makeCard('example',title,ex));
+    return cards;
+  }
+  function buildCards(unit){
+    const old=$('.card',unit);if(!old)return [];
+    const cards=[];const mini=$$('.mini-card',old);
+    if(mini.length){
+      const heading=$('h2',old)?.textContent.trim()||'';
+      const intro=$('.section-intro',old);
+      if(intro){ const c=makeCard('explain',heading,[intro,...$$(':scope > .overview-detail',old)]);cards.push(c); }
+      mini.forEach(m=>cards.push(...splitGroup(m,$('h3',m)?.textContent.trim()||heading)));
+    }else{
+      const children=[...old.children];
+      const title=$('h2',old)?.textContent.trim()||'';
+      // Group sections by h3 so each concept gets explanation and example cards.
+      let cur=[],groupTitle=title;
+      const flush=()=>{if(cur.length){const wrapper=elem('div');cur.forEach(n=>wrapper.append(n));cards.push(...splitGroup(wrapper,groupTitle));cur=[];}};
+      for(const child of children){
+        if(child.matches('h2'))continue;
+        if(child.matches('h3')){flush();groupTitle=child.textContent.trim();}
+        else cur.push(child);
+      }
+      flush();
+    }
+    old.remove();return cards;
+  }
+  function setupChOneIntro(){
+    const home=$('#chapterOne #home');
+    const what=$('#chapterOne #what-is-js');
+    if(!home||!what)return;
+    const homeCards=$$(':scope > .card',home);
+    const whatCard=$(':scope > .card',what);
+    if(homeCards.length<2||!whatCard)return;
+    const reader=elem('div','book-reader chapter-intro-reader');
+    const stage=elem('div','reading-stage');
+    // Card 1: preserve the full original coursework, objectives, and website explanation.
+    const course=homeCards[0];course.classList.add('reading-card','current');
+    const website=homeCards[1];
+    const heading=$('h2',website);if(heading)heading.remove();
+    while(website.firstChild)course.append(website.firstChild);
+    website.remove();
+    // Card 2: original JavaScript definition, analogy, and common uses.
+    const explain=elem('div','card reading-card');
+    const title=$('h2',whatCard),defn=$('.definition',whatCard),analogy=$('.analogy',whatCard);
+    if(title)explain.append(title);if(defn)explain.append(defn);if(analogy)explain.append(analogy);
+    const uses=$$('h3',whatCard).find(n=>n.textContent.includes('Common Uses'));
+    if(uses){const lst=uses.nextElementSibling;explain.append(uses);if(lst?.tagName==='UL')explain.append(lst);}
+    // Card 3: retain the original code and live output node/ID for script.js.
+    const ex=elem('div','card reading-card');
+    const exTitle=elem('h2',null,'JavaScript Code Example & Output');ex.append(exTitle);
+    const codeHeading=$('h3',whatCard),pre=$('pre',whatCard),output=$('#out-js',whatCard);
+    if(codeHeading)ex.append(codeHeading);if(pre)ex.append(pre);
+    if(output){ex.append(elem('h3',null,'Output'));ex.append(output);}
+    const cards=[course,explain,ex];cards.forEach(card=>stage.append(card));
+    const track=elem('div','reading-track'),fill=elem('div','reading-fill');track.append(fill);
+    const meta=elem('div','reading-meta'),cnt=elem('span'),perc=elem('span');meta.append(cnt,perc);
+    const controls=elem('div','reading-controls');
+    const prev=elem('button','previous-card','← Previous card');
+    const nxt=elem('button','next-card','Next card →');prev.type=nxt.type='button';controls.append(prev,nxt);
+    reader.append(stage,track,meta,controls);home.append(reader);
+    what.remove();
+    let idx=0;const viewed=new Set();
+    function render(){
+      if(home.classList.contains('active'))viewed.add(idx);
+      cards.forEach((card,i)=>card.classList.toggle('current',i===idx));
+      const pct=Math.round((idx+1)/cards.length*100);
+      fill.style.width=pct+'%';cnt.textContent=`Card ${idx+1} of ${cards.length}`;perc.textContent=pct+'%';
+      prev.disabled=idx===0;
+      nxt.textContent=idx===cards.length-1?'Start JavaScript Lessons →':'Next card →';
+      nxt.disabled=idx===cards.length-1&&viewed.size!==cards.length;
+    }
+    prev.addEventListener('click',()=>{idx=Math.max(0,idx-1);render();});
+    nxt.addEventListener('click',()=>{
+      if(idx<cards.length-1){idx++;render();return;}
+      if(viewed.size!==cards.length)return;
+      home.dispatchEvent(new Event('start-basic-lessons'));
+    });
+    home.addEventListener('book-activate',render);render();
+  }
+  function setupBasics(){
+    const main=$('#chapterOne .layout main');if(!main)return;
+    const finish=$('#completeBasic');
+    $$('.lesson',main).forEach(unit=>{
+      if(unit.id==='home'||unit.id==='what-is-js')return;
+      const cards=buildCards(unit);if(!cards.length)return;
+      const reader=elem('div','book-reader');const stage=elem('div','reading-stage');cards.forEach(c=>stage.append(c));
+      const track=elem('div','reading-track');const fill=elem('div','reading-fill');track.append(fill);
+      const meta=elem('div','reading-meta');const ctr=elem('span');const perc=elem('span');meta.append(ctr,perc);
+      const controls=elem('div','reading-controls');const prev=elem('button','previous-card','← Previous card');const nxt=elem('button','next-card','Next card →');prev.type=nxt.type='button';controls.append(prev,nxt);
+      reader.append(stage,track,meta,controls);unit.append(reader);
+      let idx=0;
+      const viewed=new Set();
+      const render=()=>{
+        cards.forEach((c,i)=>c.classList.toggle('current',i===idx));
+        if(unit.classList.contains('active')) viewed.add(idx);
+        const allViewed=viewed.size===cards.length;
+        fill.dataset.unlocked=String(allViewed);
+        const pct=Math.round((idx+1)/cards.length*100);fill.style.width=pct+'%';ctr.textContent=`Card ${idx+1} of ${cards.length}`;perc.textContent=pct+'%';prev.disabled=idx===0;
+        const last=idx===cards.length-1;nxt.textContent=last?(unit.id==='function-types'?'Finish chapter':'Next lesson'):'Next card';nxt.classList.toggle('next-part',last);
+        if(finish && unit.classList.contains('active')) finish.hidden=!allViewed;
+        const nxtLess=$('#nextBasic');
+        if(nxtLess && unit.classList.contains('active')) { const ready=allViewed&&finish?.disabled;nxtLess.disabled=!ready;nxtLess.hidden=!ready; }
+      };
+      prev.addEventListener('click',()=>{idx=Math.max(0,idx-1);render();});
+      nxt.addEventListener('click',async()=>{if(idx<cards.length-1){idx++;render();stage.scrollTop=0;return;}nxt.disabled=true;try{const detail={chapter:1};document.dispatchEvent(new CustomEvent('advance-reader-lesson',{detail}));await detail.result;}finally{nxt.disabled=false;}});
+      unit.addEventListener('book-activate',render);render();
+    });
+    const nxtBas=$('#nextBasic');
+    nxtBas?.addEventListener('click',e=>{ const unit=$('#chapterOne .lesson.active'); if(unit && unit.id!=='home' && unit.querySelector('.book-reader') && !unit.querySelector('.reading-fill[data-unlocked="true"]')) {e.preventDefault();e.stopImmediatePropagation();} },true);
+    const tabs=$$('#chapterOne .tab-button');tabs.forEach(tab=>tab.addEventListener('click',()=>{
+      const top=tab.dataset.topic;
+      requestAnimationFrame(()=>{const active=document.getElementById(top);active?.dispatchEvent(new Event('book-activate'));if(finish&&top==='home')finish.hidden=true;});
+    }));
+    const cur=$('#chapterOne .lesson.active');cur?.dispatchEvent(new Event('book-activate'));
+  }
+  function setupFact(){
+    const main=$('#chapterTwo .factory-content');if(!main)return;
+    const src=$(':scope > article.card',main);if(!src)return;
+    const reader=elem('div','book-reader factory-reader');
+    const def=makeCard('explain','Factory Pattern',[]),ex=makeCard('example','Code & Output',[]);
+    const title=$('#factoryTitle',src),defn=$('.definition',src),analogy=$('.analogy',src),codeTitle=$('h3',src),pre=$('pre',src),outputTitle=$$('h3',src)[1],output=$('#factoryOutput',src);
+    // Move the original dynamic elements: portal.js can still find and update their IDs.
+    if(title)def.append(title);if(defn)def.append(defn);if(analogy)def.append(analogy);
+    if(codeTitle)ex.append(codeTitle);if(pre)ex.append(pre);if(outputTitle)ex.append(outputTitle);if(output)ex.append(output);
+    reader.append(def,ex);
+    const track=elem('div','reading-track');const fill=elem('div','reading-fill');track.append(fill);
+    const meta=elem('div','reading-meta');const ctr=elem('span');const perc=elem('span');meta.append(ctr,perc);
+    const controls=elem('div','reading-controls');const prev=elem('button','previous-card','← Previous card');const nxt=elem('button','next-card','Next card →');prev.type=nxt.type='button';controls.append(prev,nxt);
+    reader.append(track,meta,controls);src.after(reader);
+    let idx=0;const finish=$('#completeFactory');const viewed=new Set();
+    const render=()=>{viewed.add(idx);const allViewed=viewed.size===2;def.classList.toggle('current',idx===0);ex.classList.toggle('current',idx===1);fill.style.width=idx===0?'50%':'100%';ctr.textContent=`Card ${idx+1} of 2`;perc.textContent=idx===0?'50%':'100%';prev.disabled=idx===0;nxt.textContent=idx===0?'Next card':'Next lesson';nxt.classList.toggle('next-part',idx===1);if(finish)finish.hidden=!allViewed;const nxtLess=$('#nextFactory');if(nxtLess){nxtLess.disabled=!allViewed;nxtLess.hidden=!allViewed;}fill.dataset.unlocked=String(allViewed);};
+    prev.addEventListener('click',()=>{idx=0;render();});nxt.addEventListener('click',async()=>{if(idx===0){idx=1;render();return;}nxt.disabled=true;try{const detail={chapter:2};document.dispatchEvent(new CustomEvent('advance-reader-lesson',{detail}));await detail.result;}finally{nxt.disabled=false;}});
+    document.addEventListener('factory-reader-reset',()=>{idx=0;viewed.clear();render();});
+    const nav=$('#factoryNav');if(nav)nav.addEventListener('click',e=>{if(e.target.closest('button')){idx=0;viewed.clear();render();}});
+    const nxtLess=$('#nextFactory');nxtLess?.addEventListener('click',e=>{if(viewed.size!==2){e.preventDefault();e.stopImmediatePropagation();return;}idx=0;viewed.clear();render();});
+    nxtLess?.addEventListener('click',e=>{if(viewed.size!==2){e.preventDefault();e.stopImmediatePropagation();}},true);
+    render();
+  }
+
+  function setupFactIntroductions(){
+    const ch=$('#chapterTwo'), intro=$('#factoryIntroductions'), shell=$('#chapterTwo .factory-shell');
+    if(!ch||!intro||!shell)return;
+    const pages=$$('.factory-intro-card',intro),prev=$('#factoryIntroPrev'),nxt=$('#factoryIntroNext');
+    const fill=$('#factoryIntroFill'),cnt=$('#factoryIntroCount'),perc=$('#factoryIntroPercent');
+    let page=0,finished=false;
+    function render(){
+      intro.hidden=finished;shell.hidden=!finished;
+      pages.forEach((el,i)=>el.hidden=i!==page);
+      const pct=Math.round((page+1)/pages.length*100);
+      fill.style.width=pct+'%';cnt.textContent=`Card ${page+1} of ${pages.length}`;perc.textContent=pct+'%';
+      prev.disabled=page===0;
+      nxt.textContent=page===pages.length-1?'Start Factory Pattern Lessons →':'Next card →';
+    }
+    prev.addEventListener('click',()=>{page=Math.max(0,page-1);render();});
+    nxt.addEventListener('click',()=>{if(page<pages.length-1)page++;else finished=true;render();});
+    // A new visit to the chapter starts at its introduction; the existing factory lessons are untouched.
+    const observer=new MutationObserver(()=>{
+      if(!ch.hidden&&!ch.hasAttribute('hidden')&&ch.dataset.introVisible!=='yes'){
+        ch.dataset.introVisible='yes';page=0;finished=false;render();
+      }else if(ch.hidden||ch.hasAttribute('hidden'))ch.dataset.introVisible='no';
+    });
+    observer.observe(ch,{attributes:true,attributeFilter:['hidden']});
+    render();
+  }
+  function setupChSidebars(){
+    ['chapterOne','chapterTwo'].forEach(id=>{
+      const ch=document.getElementById(id);
+      const toolbar=$(':scope > .chapter-toolbar',ch),heading=$(':scope > header',ch);
+      const shell=$('.layout,.factory-shell',ch);
+      const nav=$('aside,.factory-nav',shell);
+      const rail=elem('aside','chapter-rail');rail.setAttribute('aria-label','Chapter navigation');
+      const back=$('.back-dashboard',toolbar),logout=$('.logout',toolbar),stat=$('.muted',toolbar);
+      const workspace=elem('div','chapter-workspace');
+      nav.classList.add('chapter-topics-box');
+      rail.append(back,heading,stat,nav);
+      logout.remove();
+      const introPg=$('#factoryIntroductions',ch);if(introPg)workspace.append(introPg);
+      workspace.append(shell);toolbar.remove();ch.prepend(rail);ch.append(workspace);
+    });
+  }
+  document.addEventListener('DOMContentLoaded',()=>{
+    setupDash();setupChOneIntro();setupBasics();setupFact();setupFactIntroductions();setupChSidebars();
+    const dashboardRings = $('.dashboard-rings');
+    if (dashboardRings) {
+      $$('.chapter-workspace').forEach(workspace => {
+        const rings = dashboardRings.cloneNode(true);
+        rings.classList.replace('dashboard-rings', 'chapter-rings');
+        workspace.prepend(rings);
+      });
+    }
+    document.addEventListener('click',evt=>{
+      if(!evt.target.closest('.reading-controls button'))return;
+      requestAnimationFrame(()=>{
+        $$('.reading-stage,.reading-card.current,.factory-intro-card:not([hidden])').forEach(node=>{node.scrollTop=0;});
+      });
+    });
+  });
+})();
+
+</script>
+</body>
+</html>
